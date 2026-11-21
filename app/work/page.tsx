@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';import PageIntro from '@/components/PageIntro';import ProjectCard from '@/components/ProjectCard';import {projects} from '@/lib/content';import {pageMetadata} from '@/lib/metadata';
+export const metadata:Metadata=pageMetadata('Work','Four flagship case studies in IoT, embedded systems and applied AI.','/work');
+export default function Work(){return <div className="container page"><PageIntro eyebrow="Work · 4 case studies" title="Systems designed for use." lead="Four projects across connected devices, operational AI and natural-language analysis."/><div className="project-grid">{projects.map(project=><ProjectCard key={project.slug} project={project}/>)}</div></div>}

@@ -1,0 +1,17 @@
+{
+  "name":"Sandeep Brahmadev Kadam",
+  "strapline":"Where IoT meets GenAI",
+  "location":"Based in Kerala, open to Kochi and Bengaluru",
+  "availability":"Available for consulting engagements",
+  "email":"sandeep@techembers.com",
+  "links":{
+    "github":"https://github.com/Sandhu93",
+    "linkedin":"https://linkedin.com/in/sandeep-b-kadam",
+    "scholar":"https://scholar.google.com/citations?user=liAN3KEAAAAJ&hl=en",
+    "credly":"https://www.credly.com/users/sandeep-b-kadam"
+  },
+  "lanes":{
+    "iot":{"title":"IoT & Embedded Systems Lead | Firmware to Cloud | Applied AI","proof":"I designed an ESP32 platform now live across 850+ branches, and built assistants for operational records."},
+    "ai":{"title":"Applied AI Engineer | LLM & RAG Applications | IoT-to-Cloud","proof":"I build assistants over operational data, grounded in 8+ years across software, embedded and IoT engineering."}
+  }
+}

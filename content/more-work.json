@@ -1,0 +1,10 @@
+[
+ {"title":"Virtual Subject Lab","detail":"Research app that makes the TRIBE v2 brain-response model inspectable, with mock and real modes on a 6 GB GPU."},
+ {"title":"Face recognition for access and attendance","detail":"Internal access-control system; Raspberry Pi, offline-first, local SQLite.","url":"https://github.com/Sandhu93/Face-Attendance-System"},
+ {"title":"ESP32-S3 drowsiness detector","detail":"TensorFlow Lite model deployed as-is on an ESP32-S3."},
+ {"title":"CueSpark Interview Coach","detail":"Hackathon project."},
+ {"title":"Peer Learning Content Factory","detail":"LangGraph pipeline that turns concepts into teaching material."},
+ {"title":"Fall-risk gait analysis","detail":"MediaPipe Pose and a 1-D CNN."},
+ {"title":"DevBroom","detail":"Cleanup tool for node_modules and virtual environments, installable from PyPI."},
+ {"title":"OncoTrack","detail":"React, NestJS and PostgreSQL workflow tracker for a hospital radiation therapy department; a development foundation, not a clinical deployment."}
+]
