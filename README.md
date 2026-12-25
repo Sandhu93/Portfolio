@@ -92,4 +92,4 @@ Cloudflare Workers with static assets, built from Git on every push. Setup steps
 
 - Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING=true` as Cloudflare **build** variables, then redeploy.
 - Verify the sending domain in Resend and send a real test message through the form.
-- Confirm the uptime figure on the platform page and review both résumé PDFs for outdated details.
+- Review both résumé PDFs for outdated details.

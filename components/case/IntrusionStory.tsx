@@ -2,6 +2,7 @@ import type { Project } from '@/lib/content';
 import ArchDiagram from './ArchDiagram';
 import Link from 'next/link';
 import Reveal from './Reveal';
+import Zoom from '../notebook/Zoom';
 
 /* Long-form layout for the intrusion platform, written for a skim: numbers, small charts and
    tables first, a few words of prose second. Everything here comes from content/projects.json.
@@ -27,7 +28,7 @@ export default function IntrusionStory({ p }: { p: Project }) {
         <h2>The problem</h2>
         <p>{p.problem}</p>
         <div className="cmp" role="table" aria-label="Before and after">
-          <div className="cmp-head" role="row"><span role="columnheader" /><span role="columnheader">Before</span><span role="columnheader">After</span></div>
+          <div className="cmp-head" role="row"><span role="columnheader"><span className="sr-only">What changed</span></span><span role="columnheader">Before</span><span role="columnheader">After</span></div>
           {s.compare.map((r) => (
             <div key={r.k} className="cmp-row" role="row">
               <b role="rowheader">{r.k}</b>
@@ -56,11 +57,11 @@ export default function IntrusionStory({ p }: { p: Project }) {
         <h2>The hardware</h2>
         <div className="shots">
           <figure className="shot is-wide">
-            <img src="/media/intrusion-panel/exploded.webp" width={2000} height={1046} alt="Exploded 3D view of the alarm panel: enclosure, transformer, power-supply board, main board and door with display window" loading="lazy" decoding="async" />
+            <Zoom src="/media/intrusion-panel/exploded.webp" w={2000} h={1046} alt="Exploded 3D view of the alarm panel: enclosure, transformer, power-supply board, main board and door with display window" />
             <figcaption>The panel. <Link className="text-link" href="/work/intrusion-panel">Read the panel case study</Link>. Rendered in Blender from the real board layout; the enclosure, transformer and power-supply board are generic stand-ins.</figcaption>
           </figure>
           <figure className="shot is-wide">
-            <img src="/media/intrusion-keypad/exploded.webp" width={2000} height={1115} alt="Exploded 3D view of the keypad: front plate, display, membrane keypad, main board and rear housing" loading="lazy" decoding="async" />
+            <Zoom src="/media/intrusion-keypad/exploded.webp" w={2000} h={1115} alt="Exploded 3D view of the keypad: front plate, display, membrane keypad, main board and rear housing" />
             <figcaption>The keypad. <Link className="text-link" href="/work/intrusion-keypad">Read the keypad case study</Link>. Rendered from the real board layout; the housing is a generic stand-in.</figcaption>
           </figure>
         </div>

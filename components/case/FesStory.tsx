@@ -1,6 +1,7 @@
 import type { Project } from '@/lib/content';
 import ArchFlow, { type ArchColumn, type ArchLink } from './ArchFlow';
 import Reveal from './Reveal';
+import Zoom from '../notebook/Zoom';
 
 /* Long-form layout for the muscle stimulator and therapy app, a client project that is still in
    progress. The client is deliberately not named. Status rows say what is delivered, what is designed
@@ -62,7 +63,7 @@ export default function FesStory({ p }: { p: Project }) {
         <div className="shots">
           {s.shots.map((x) => (
             <figure key={x.src} className={`shot${x.wide ? ' is-wide' : ''}`}>
-              <img src={x.src} width={x.w} height={x.h} alt={x.alt} loading="lazy" decoding="async" />
+              <Zoom src={x.src} w={x.w} h={x.h} alt={x.alt} />
               <figcaption>{x.cap}</figcaption>
             </figure>
           ))}

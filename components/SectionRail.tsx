@@ -5,8 +5,8 @@ import { useEffect, useRef } from 'react';
    Hidden on narrow screens. Uses difference blending so it reads on both the paper page and the dark 3D stages. */
 const STOPS = [
   { id: 'intro', label: 'Intro' },
-  { id: 'services', label: 'Services' },
   { id: 'work', label: 'Case studies' },
+  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' }
 ];
 

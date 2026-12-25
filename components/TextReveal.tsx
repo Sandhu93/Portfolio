@@ -13,7 +13,7 @@ export default function TextReveal() {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.4 });
-    const all = Array.from(document.querySelectorAll<HTMLElement>('main h2')).filter((el) => !el.closest('.hero-copy,.lock-copy,.blur-copy'));
+    const all = Array.from(document.querySelectorAll<HTMLElement>('main h2')).filter((el) => !el.closest('.hero-copy,.lock-copy,.blur-copy,.nb'));
     all.forEach((el) => {
       if (el.classList.contains('split')) { if (!el.classList.contains('in')) io.observe(el); return; } // already split (dev double-mount)
       if (el.children.length > 0) return;

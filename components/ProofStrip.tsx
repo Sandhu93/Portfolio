@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { usePreferences } from './ThemeProvider';
-const facts=[{display:'850+',label:'panels supplied'},{display:'99%',label:'uptime'},{display:'0.5 s',label:'alert latency or less'},{display:'550+',label:'firmware unit tests'}];
+const facts=[{display:'850+',label:'panels supplied'},{display:'0.5 s',label:'alert latency or less'},{display:'550+',label:'firmware unit tests'}];
 const DIGITS=[0,1,2,3,4,5,6,7,8,9];
 /* Odometer: every digit is a column of 0-9 that rolls to its value; other characters stay put. */
 function Odometer({text,go,base}:{text:string;go:boolean;base:number}){

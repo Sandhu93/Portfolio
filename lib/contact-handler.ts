@@ -6,8 +6,10 @@ export type ContactEnv = {
   CONTACT_FROM_EMAIL?: string;
 };
 
+import { TOPICS } from './enquiry';
+
 const destination = 'sandeep@techembers.com';
-const categories = new Set(['GenAI for an IoT product', 'Firmware or hardware', 'Full-stack or AI product', 'Something else']);
+const categories = new Set(TOPICS.map((t) => t.label));
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 export async function handleContact(request: Request, env: ContactEnv, opts: { strictOrigin: boolean }): Promise<Response> {

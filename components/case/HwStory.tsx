@@ -1,5 +1,6 @@
 import type { Project } from '@/lib/content';
 import ArchFlow, { type ArchColumn, type ArchLink } from './ArchFlow';
+import Zoom from '../notebook/Zoom';
 
 /* Long-form layout for the hardware-and-firmware case studies (panel, keypad). The content lives in
    content/projects.json under `hwStory`. Keep each section short and prefer numbers to prose. Security
@@ -36,7 +37,7 @@ export default function HwStory({ p }: { p: Project }) {
         <div className="shots">
           {s.shots.map((x) => (
             <figure key={x.src} className="shot is-wide">
-              <img src={x.src} width={x.w} height={x.h} alt={x.alt} loading="lazy" decoding="async" />
+              <Zoom src={x.src} w={x.w} h={x.h} alt={x.alt} />
               <figcaption>{x.cap}</figcaption>
             </figure>
           ))}

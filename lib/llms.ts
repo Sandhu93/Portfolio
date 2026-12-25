@@ -26,7 +26,7 @@ export function llmsIndex(): string {
     '',
     '## Pages',
     `- [About](${SITE_URL}/about): who Sandeep is and how he works`,
-    `- [Services](${SITE_URL}/services): IoT and embedded systems, AI product engineering, full-stack development`,
+    `- [Services](${SITE_URL}/services): IoT and embedded systems, AI product engineering, full-stack development, blockchain applications (Solidity, Rust)`,
     `- [Experience](${SITE_URL}/experience): career and education`,
     `- [Writing and talks](${SITE_URL}/writing): articles, talks and publications`,
     `- [Open source](${SITE_URL}/open-source): selected public projects`,

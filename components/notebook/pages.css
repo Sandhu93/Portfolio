@@ -1,0 +1,191 @@
+/* The rest of the site in the same notebook. The homepage and publications keep their own layouts;
+   this restyles page headers, lists, forms and the case-study blocks. Scoped to .nbp, except the
+   homepage additions at the end. */
+.nb.nbp{overflow:clip;border-top:0;box-shadow:none;
+  --surface:var(--nb-sheet); --border:rgba(110,80,30,.26); --soft:rgba(130,100,45,.1); --shadow:0 14px 26px -16px rgba(40,25,5,.4);
+  --print-shadow:0 1px 1px rgba(40,25,5,.22),0 14px 26px -14px rgba(40,25,5,.45)}
+:root[data-theme=dark] .nb.nbp{--border:rgba(180,208,230,.22); --soft:rgba(180,208,230,.08); --muted:#B7C4BC}
+.nbp::after{display:none}
+.nbp .nb-sheet{width:min(1240px,calc(100% - 64px));padding:44px 0 56px}
+.nbp-body{position:relative;z-index:1;padding:0 24px 0 60px}
+.nbp-end{position:relative;height:1px}
+.nbp-end .pin-head{top:0;left:-6px}
+
+/* page header */
+.nbp .page-head{margin:0 0 56px}
+.nbp .page-head h1.hand-title{position:relative;display:inline-block;margin:0;font:700 clamp(42px,5.4vw,66px)/1.05 var(--hand);color:var(--nb-ink);letter-spacing:0}
+.nbp .page-statement{max-width:30ch;margin:34px 0 12px;font:600 clamp(23px,2.6vw,32px)/1.3 var(--display);letter-spacing:-.02em}
+.nbp .page-note{max-width:64ch;margin:0;font-size:18px;line-height:1.7}
+.nbp .page-small{font-size:13px;color:var(--muted)}
+.nbp .page-close{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
+.nbp .page-close .page-statement{margin:0}
+
+/* work index */
+.work-list{list-style:none;margin:0;padding:0}
+.work-list>li{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;padding:44px 0;border-top:1.5px dashed var(--border)}
+.work-list>li:nth-child(even) .wl-art{order:-1}
+.work-list>li.no-shot{display:block}
+.work-list h2{margin:0 0 12px;font:600 clamp(25px,2.4vw,31px)/1.22 var(--display);letter-spacing:-.022em}
+.work-list h2 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb,var(--primary) 55%,transparent)}
+.work-list h2 a:hover{text-decoration-thickness:3px;text-decoration-color:var(--primary)}
+.work-list .wl-text{max-width:60ch;font-size:17px}
+.work-list .parts{font-size:15px}
+.wl-art{display:flex;flex-direction:column;gap:30px;padding:0 24px}
+.wl-art .print-wrap+.print-wrap{width:78%;margin-left:auto}
+.wl-more{max-width:66ch;margin:34px 0 56px}
+
+/* small projects, writing */
+.small-projects{list-style:none;margin:0 0 40px;padding:0;columns:2;column-gap:72px}
+.small-projects li{break-inside:avoid;padding:0 0 22px;margin:0 0 22px;border-bottom:1.5px dashed var(--border)}
+.small-projects h2{margin:0 0 6px;font:600 21px/1.35 var(--display)}
+.nbp .writing-list{max-width:820px;margin:0 0 56px}
+.nbp .writing-list article{border-top:1.5px dashed var(--border)}
+.nbp .writing-list h3{margin:0 0 6px;font:600 20px/1.4 var(--display)}
+
+/* ledgers, inserts, sheets */
+.nbp .log{padding:0;margin-bottom:40px}
+.nbp .log ol{margin-top:0}
+.nbp .log h2{margin:0;font:600 19px/1.35 var(--display)}
+.nbp .do{margin:0}
+.nbp .do>div:first-child{border-top:0}
+.nbp section.insert{margin:0 0 64px;padding:30px 44px 20px}
+.nbp .about{margin-bottom:56px}
+.nbp .about>div:first-child{padding:0}
+.nbp .about .margin-note{margin:0 0 28px}
+.nbp .about .glove{margin:0 24px 0 0}
+.nbp .about-text{padding-top:0;padding-right:0}
+.nbp .research{margin:0 0 40px}
+.nbp .contact-layout{align-items:start;margin-bottom:40px}
+.nbp .sheet{position:relative;padding:34px 32px 22px;background:var(--nb-sheet);box-shadow:var(--print-shadow)}
+.nbp .contact-form input,.nbp .contact-form select,.nbp .contact-form textarea{border-width:0 0 1.5px;border-radius:0;background-color:transparent;border-bottom-color:var(--muted)}
+.nbp .contact-form select option{background:var(--nb-sheet)}
+.nbp .resume-options{max-width:640px}
+.nbp .resume-option{background:var(--nb-sheet);border-radius:2px;box-shadow:var(--shadow)}
+.nbp .resume-option.selected{box-shadow:inset 4px 0 var(--primary),var(--shadow)}
+
+/* case studies as journal entries */
+.nbp .case-study{padding:0;width:auto}
+.nbp .back-link{margin-bottom:8px}
+.nbp .case-header{max-width:900px;padding:10px 0 44px}
+.nbp .case-header .status{margin:0 0 6px;font-size:26px}
+.nbp .case-header h1{position:relative;margin:0 0 22px;font:600 clamp(36px,5.2vw,62px)/1.08 var(--display);letter-spacing:-.04em}
+.nbp .case-header h1 .pin-head{top:.5em}
+.nbp .case-header .case-outcome{max-width:46ch;margin:0 0 26px;font:500 clamp(20px,2vw,24px)/1.5 var(--display);color:var(--ink)}
+.case-meta{margin:0;border-top:1.5px solid var(--border)}
+.case-meta>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:12px 0;border-bottom:1.5px solid var(--border)}
+.case-meta dt{font:600 24px/1.1 var(--hand);color:var(--nb-ink)}
+.case-meta dd{margin:0;font-size:15px;line-height:1.65}
+.nbp .case-layout{grid-template-columns:minmax(0,1fr)}
+.nbp .case-layout.is-rich{grid-template-columns:minmax(0,1fr) 220px;gap:56px}
+.nbp .case-body{min-width:0;max-width:880px}
+.nbp .case-body section{border-top:1.5px dashed var(--border);padding:40px 0}
+.nbp .case-body h2{margin:0 0 18px;font:700 36px/1.15 var(--hand);color:var(--nb-ink);letter-spacing:0}
+.nbp .case-body p{color:var(--ink)}
+.nbp .case-body p.cs-note{color:var(--muted)}
+.nbp .case-body .arch-wrap p{color:var(--muted)}
+.nbp .case-aside{top:24px;padding:26px 20px 14px;border:0;border-radius:0;background-color:var(--nb-sheet);background-image:linear-gradient(var(--nb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--nb-grid) 1px,transparent 1px);background-size:22px 22px;box-shadow:var(--print-shadow);transform:rotate(.5deg)}
+.nbp .case-aside .tape-1{left:50%;top:-12px;transform:translateX(-50%) rotate(-3deg)}
+.nbp .case-aside p.hand{margin:0 0 6px;font-size:24px;color:var(--nb-ink)}
+.nbp .case-toc{margin:0}
+.nbp .case-toc a{border-left:0;padding-left:0;font-size:14px;color:var(--ink)}
+.nbp .case-toc a:hover{text-decoration:underline;text-underline-offset:4px}
+.nbp .case-end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:24px 0 16px;font:600 22px/1.4 var(--display)}
+
+/* figures: prints on the page */
+.nbp .case-figure,.nbp figure.shot{position:relative;margin:8px 0 22px;padding:10px;background:#FBFAF6;color:#35403A;border:0;border-radius:0;box-shadow:var(--print-shadow);overflow:visible}
+.nbp .case-figure{max-width:1000px;margin-bottom:34px}
+.nbp .case-figure::before,.nbp figure.shot::before{content:'';position:absolute;z-index:2;left:50%;top:-12px;width:86px;height:25px;background:rgba(228,207,146,.72);box-shadow:0 1px 2px rgba(60,40,10,.2);transform:translateX(-50%) rotate(-3deg);pointer-events:none}
+.nbp .shots{gap:34px 26px}
+.nbp .shot:nth-child(even){transform:rotate(.5deg)}
+.nbp .case-figure img,.nbp .shot img{border:0;border-radius:0;box-shadow:none}
+.nbp .case-figure figcaption,.nbp .shot figcaption{margin:0;padding:9px 2px 0;border:0;background:none;font:500 13px/1.5 var(--sans);color:#35403A}
+.nbp .shot figcaption a,.nbp .case-figure figcaption a{color:#1F3A6B}
+.nbp .shot.is-dark{background:#14201c;color:#dbe6e0}
+.nbp .shot.is-dark figcaption{color:#dbe6e0}
+:root[data-theme=dark] .nbp .case-figure,:root[data-theme=dark] .nbp figure.shot:not(.is-dark){background:#DCDACF}
+:root[data-theme=dark] .nbp .zoom>img{filter:brightness(.88)}
+
+/* numbers written into the margin, not boxed */
+.nbp .kpi-strip{gap:0;margin:0 0 20px;border-bottom:1.5px dashed var(--border)}
+.nbp .kpi-strip li{padding:6px 22px 22px 0;border:0;border-radius:0;background:none}
+.nbp .kpi-strip strong{font:700 clamp(44px,5vw,60px)/1 var(--hand);letter-spacing:0;color:var(--nb-ink)}
+
+/* tables and charts drawn on the page */
+.nbp .cmp,.nbp .dec,.nbp .stt{border-width:1.5px 0;border-radius:0;background:none}
+.nbp .cmp-head,.nbp .dec-head{background:none}
+.nbp .cmp-head,.nbp .cmp-row,.nbp .dec-head,.nbp .dec-row,.nbp .stt-row{padding-left:4px;padding-right:4px}
+.nbp .dec-row b i{font:700 20px/1 var(--hand);color:var(--nb-ink)}
+.nbp .bars,.nbp .lat{border:0;border-radius:2px;box-shadow:var(--shadow)}
+.nbp .bars-track,.nbp .bars-track i{border-radius:2px}
+.nbp .diagram-wrap{border-radius:2px;box-shadow:var(--print-shadow);background-color:var(--nb-sheet);background-image:linear-gradient(var(--nb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--nb-grid) 1px,transparent 1px);background-size:22px 22px}
+.nbp .arch-col,.nbp .arch-node{border-radius:3px}
+.nbp .facts{gap:8px 40px}
+.nbp .facts li{padding:0;border:0;border-radius:0;background:none}
+
+/* steps run down the page with handwritten numbers */
+.nbp .steps,.nbp .steps.is-3,.nbp .steps.is-6{grid-template-columns:1fr;gap:0}
+.nbp .steps li{padding:0 0 22px 52px;border:0;border-radius:0;background:none}
+.nbp .steps li:not(:last-child)::after{display:block!important;top:32px;bottom:4px;right:auto;left:16px;width:0;height:auto;background:none;border-left:2px dashed var(--border)}
+.nbp .steps-n{top:-4px;left:0;width:32px;height:32px;border:2px solid var(--nb-ink);border-radius:52% 46% 50% 48%;background:none;color:var(--nb-ink);font:700 22px/1 var(--hand)}
+.nbp .steps h3{font-size:17px}
+.nbp .steps p{font-size:15px;line-height:1.6;max-width:66ch}
+
+/* short side-by-side columns, ruled rather than carded */
+.nbp .roles{gap:28px}
+.nbp .role,.nbp .cs-card{padding:14px 0 0;border:0;border-top:2px solid var(--nb-ink);border-radius:0;background:none;box-shadow:none;transform:none}
+.nbp .cs-cards{gap:28px}
+.nbp .role strong{color:var(--nb-ink);font:700 36px/1.05 var(--hand)}
+.nbp .own-map li{border-radius:3px 12px 4px 10px}
+.nbp .chips span{background:var(--soft)}
+.nbp .decision-list li{border-bottom:1.5px dashed var(--border)}
+
+/* ---- homepage additions ---- */
+.nb p.deployed{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:20px 0 6px}
+.deployed strong{font:700 clamp(68px,7.4vw,100px)/.95 var(--hand);color:var(--nb-ink);background:linear-gradient(transparent 62%,var(--nb-hl) 62% 92%,transparent 92%)}
+.deployed span{max-width:14ch;font:700 25px/1.15 var(--hand)}
+.nb .entry h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px;text-decoration-color:color-mix(in srgb,var(--primary) 55%,transparent)}
+.nb .entry h3 a::after{content:'\00a0→';color:var(--primary)}
+.nb .entry h3 a:hover{text-decoration-thickness:3px;text-decoration-color:var(--primary)}
+.print figcaption .open{display:block;margin-top:2px;color:#1F3A6B;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.print figcaption a{color:#1F3A6B}
+
+/* full-screen viewer: click the picture for its actual size */
+.viewer-pan img{cursor:zoom-in}
+.viewer-pan.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+
+@media (max-width:999px){
+  .nbp .nb-sheet{width:min(720px,calc(100% - 32px));padding:28px 0 40px}
+  .nbp-body{padding:0 0 0 28px}
+  .nbp-end .pin-head{left:-6px}
+  .nbp .page-head{margin-bottom:40px}
+  .work-list>li{display:block;padding:32px 0}
+  .wl-art{margin-top:24px;padding:0 6px}
+  .work-list .nb-link,.work-list h2 a,.nbp .case-end a,.nbp .research .nb-link,.nbp .writing-list .nb-link,.small-projects .nb-link,.nbp .do .nb-link,.wl-more .nb-link{display:inline-flex;align-items:center;min-height:44px}
+  .work-list h2 a{display:inline}
+  .small-projects{columns:1}
+  .nbp section.insert{padding:24px 18px 12px}
+  .nbp .about .glove{display:block;margin:0 0 36px}
+  .nbp .contact-layout{gap:30px}
+  .nbp .sheet{padding:26px 18px 14px}
+  .nbp .case-layout.is-rich{grid-template-columns:minmax(0,1fr);gap:20px}
+  .nbp .case-aside{position:relative;top:0;margin-bottom:10px;transform:none}
+  .nbp .case-toc{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .nbp .case-toc a{min-height:40px;display:flex;align-items:center}
+  .case-meta>div{grid-template-columns:1fr;gap:2px}
+  .nbp .shot:nth-child(even){transform:none}
+}
+
+/* small screens: a floating way back to the top, the work and contact */
+.quick-nav{display:none}
+@media (max-width:999px){
+  .quick-nav{display:flex;position:fixed;z-index:25;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);gap:2px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:0 8px 24px -8px rgba(30,20,5,.45);white-space:nowrap}
+  .quick-nav a,.quick-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:700 14px var(--sans);text-decoration:none;cursor:pointer}
+  .footer{padding-bottom:76px}
+}
+
+/* handwritten sub-headings on the inner pages */
+.nbp h2.hand-sub{margin:0 0 14px;font:700 32px/1.15 var(--hand);color:var(--nb-ink);letter-spacing:0}
+
+/* keep tape on its own insert, and the end pad clear of the last line */
+.nbp section{position:relative}
+.nbp .nbp-end{margin-top:26px}

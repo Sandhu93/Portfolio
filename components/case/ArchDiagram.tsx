@@ -6,7 +6,7 @@ const columns: ArchColumn[] = [
     { b: 'ESP32 panel', s: 'FreeRTOS. Decision logic runs apart from the network task', kind: 'core' },
     { b: 'Keypad', s: 'Serial link to the panel' },
     { b: 'Local alarm', s: 'Sounders and outputs', kind: 'out' },
-  ], note: 'The alarm path never leaves the branch. No network call sits in it.' },
+  ], note: 'The alarm path stays inside the branch. No network call sits in it.' },
   { head: 'In the cloud', nodes: [
     { b: 'MQTT broker', s: 'Status on every event and on a heartbeat' },
     { b: 'Node.js backend', s: 'Ingest, notifications and scoped access, on AWS', kind: 'core' },

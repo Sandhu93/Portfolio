@@ -1,6 +1,7 @@
 import type { Project } from '@/lib/content';
 import ArchFlow, { type ArchColumn, type ArchLink } from './ArchFlow';
 import Reveal from './Reveal';
+import Zoom from '../notebook/Zoom';
 
 /* Long-form layout for the building operations monitoring project. It is a design-and-simulation
    project, so the page states its stage plainly and never implies built or measured hardware.
@@ -55,7 +56,7 @@ export default function OpsStory({ p }: { p: Project }) {
         <div className="shots">
           {s.shots.map((x) => (
             <figure key={x.src} className={`shot${x.wide ? ' is-wide' : ''}${x.narrow ? ' is-narrow' : ''}${x.src.includes('board') ? ' is-dark' : ''}`}>
-              <img src={x.src} width={x.w} height={x.h} alt={x.alt} loading="lazy" decoding="async" />
+              <Zoom src={x.src} w={x.w} h={x.h} alt={x.alt} />
               <figcaption>{x.cap}</figcaption>
             </figure>
           ))}

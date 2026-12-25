@@ -1,3 +1,23 @@
-import PageIntro from '@/components/PageIntro';import ContactForm from '@/components/ContactForm';import {pageMetadata} from '@/lib/metadata';
-export const metadata=pageMetadata('Contact','Contact Sandeep Kadam about a consulting engagement or engineering role.','/contact');
-export default function Contact(){return <div className="container page contact-page"><PageIntro eyebrow="Contact" title="Tell me what you need." lead="Share a little about your product or engineering challenge, and I’ll get back to you."/><div className="contact-layout"><ContactForm/><aside><p className="eyebrow">Direct email</p><a className="email-large" href="mailto:sandeep@techembers.com">sandeep@techembers.com</a><p className="fine-print">Based in Kerala, open to Kochi and Bengaluru.</p></aside></div></div>}
+import PageIntro from '@/components/PageIntro';
+import NotebookPage from '@/components/notebook/NotebookPage';
+import ContactForm from '@/components/ContactForm';
+import { site } from '@/lib/content';
+import { pageMetadata } from '@/lib/metadata';
+
+export const metadata = pageMetadata('Contact', 'Contact Sandeep Kadam about a consulting engagement or engineering role.', '/contact');
+
+export default function Contact() {
+  return (
+    <NotebookPage className="contact-page">
+      <PageIntro name="Contact" title="Tell me what you need." lead="A few lines about your product or engineering problem are enough. I’ll reply by email." />
+      <div className="contact-layout">
+        <div className="sheet"><span className="tape tape-1" aria-hidden="true" /><span className="tape tape-2" aria-hidden="true" /><ContactForm /></div>
+        <aside>
+          <p className="hand">or write directly</p>
+          <a className="email-large" href="mailto:sandeep@techembers.com">sandeep@techembers.com</a>
+          <p>{site.location}.</p>
+        </aside>
+      </div>
+    </NotebookPage>
+  );
+}

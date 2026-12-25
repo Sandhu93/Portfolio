@@ -1,9 +1,10 @@
 [
   {
     "slug": "branch-intrusion-platform",
+    "status": "commercial, in the field",
     "title": "Branch intrusion-detection platform",
     "lane": "iot",
-    "eyebrow": "850+ panels · 99% uptime",
+    "eyebrow": "850+ panels supplied",
     "outcome": "An ESP32 system I designed has more than 850 panels supplied to a publicly listed NBFC.",
     "role": "System design, panel and keypad firmware, hardware design, and the cloud and dashboard. Hardware fabrication was done by others.",
     "problem": "The branches ran a third-party intrusion system. The vendor held the data, the firmware could not be changed for the client's rules, and the subscription cost rose every year. The goal was a system the client owns: its own panel, its own data and its own rules.",
@@ -11,15 +12,14 @@
     "decisions": [
       "The panel decides, the cloud is informed. A branch has to alarm when the internet is down, so no network call sits in the alarm path.",
       "Ethernet first. Wi-Fi was unreliable in many branches, so a wired link carries the traffic when it is present and Wi-Fi covers when it is not.",
-      "A fixed heartbeat, with events sent at once. The plan is for 5,000+ branches, so how often devices report decides the AWS bill.",
-      "Hardware designed in-house. The board handles power, sensor and output integration, and sits in a tamper-proof enclosure.",
+      "A fixed heartbeat, with events sent at once. How often devices report decides the AWS bill, so the rate is a deliberate choice.",
+      "Hardware designed in-house. The board handles power, sensor and output integration, and sits in a tamper-resistant enclosure.",
       "Tests before behaviour. The logic was moved where a PC could test it before any behaviour changed."
     ],
     "results": [
       "850+ panels supplied to the client, monitored through one dashboard with scoped access for each hub.",
       "More than 550 firmware tests, plus 54 backend and 43 frontend automated checks on the access work.",
-      "Alert latency cut from about 1 s to 0.5 s or less, measured at the panel and in the cloud with staged scenarios in a controlled setup, then confirmed in the field.",
-      "99% uptime over about two years, covering the panel and the dashboard."
+      "Alert latency cut from about 1 s to 0.5 s or less, measured at the panel and in the cloud with staged scenarios in a controlled setup, then confirmed in the field."
     ],
     "next": "Detailed engineering follow-ups are not published.",
     "stack": [
@@ -44,10 +44,6 @@
         {
           "n": "850+",
           "l": "panels supplied to the client"
-        },
-        {
-          "n": "99%",
-          "l": "uptime over about two years"
         },
         {
           "n": "≤0.5 s",
@@ -132,12 +128,12 @@
         },
         {
           "h": "Fixed heartbeat",
-          "why": "At 5,000+ branches, report rate sets the AWS bill.",
+          "why": "Across many branches, report rate sets the AWS bill.",
           "out": "Events still go out at once."
         },
         {
           "h": "In-house board",
-          "why": "Power, sensors and outputs on one board, in a tamper-proof enclosure.",
+          "why": "Power, sensors and outputs on one board, in a tamper-resistant enclosure.",
           "out": "Hardware we control."
         },
         {
@@ -212,6 +208,7 @@
   },
   {
     "slug": "muscle-stimulator-therapy-app",
+    "status": "client work, ongoing",
     "title": "Muscle stimulator and therapy app",
     "lane": "iot",
     "eyebrow": "Client project · in progress · 3 phases delivered on time",
@@ -221,7 +218,7 @@
     "built": "A Bluetooth library for Android that talks to the existing stimulator, a six-screen therapy app on top of it, and a design for a handheld stimulator of the client's own: schematic, placed board, enclosure, firmware core and documents.",
     "decisions": [
       "One route to the device. Every command goes through the same checks.",
-      "Refuse a bad command and say why. Never change the level quietly.",
+      "Refuse a bad command and say why. Do not change the level quietly.",
       "Simulate first, so the app and its tests do not wait for hardware.",
       "Put a safety latch in the stimulator hardware, so a crashed processor cannot leave the output on.",
       "Keep the existing Bluetooth messages, so one app drives both stimulators."
@@ -342,7 +339,7 @@
         },
         {
           "h": "Refuse with a reason",
-          "t": "A command that breaks a rule is turned down and the app is told why: emergency stop, not connected, level out of range, above the cap, battery low, no recent joint data, or too soon after the last one. The level is never quietly changed."
+          "t": "A command that breaks a rule is turned down and the app is told why: emergency stop, not connected, level out of range, above the cap, battery low, no recent joint data, or too soon after the last one. The level is not changed silently."
         },
         {
           "h": "Stimulation times out",
@@ -377,7 +374,7 @@
         {
           "h": "Refuse, don't adjust",
           "why": "An out-of-range request usually means a bug somewhere else.",
-          "out": "The caller is told why, and the level is never changed behind its back."
+          "out": "The caller is told why, and the level is not changed behind its back."
         },
         {
           "h": "Simulate first",
@@ -469,12 +466,13 @@
   },
   {
     "slug": "dual-authorization-smart-lock",
+    "status": "in development, bench prototype",
     "title": "Dual-authorization smart lock",
     "lane": "iot",
     "eyebrow": "In development · 4 components",
-    "outcome": "A smart lock that no single person can open: two enrolled people and an admin must agree, and a server makes the decision.",
+    "outcome": "A smart lock designed so that no one person can open it: two enrolled people and an admin must agree, and a server makes the decision.",
     "role": "Lead engineer: I designed and built the lock firmware, backend, phone app and dashboard. Once the prototype is complete, it moves to a junior team.",
-    "problem": "A commercial locker that no single person can open alone, first for banking. Trust is split across two enrolled people and an IT admin, and the decision is made on a server rather than on the device.",
+    "problem": "A commercial locker, first for banking, designed so that one person cannot open it alone. Trust is split across two enrolled people and an IT admin, and the decision is made on a server rather than on the device.",
     "built": "An ESP32-S3 lock that verifies a signed grant, a Django backend that decides and keeps the audit trail, a React Native phone app and a Next.js admin dashboard. Phones reach the lock over BLE, and the backend reaches it over MQTT. The two-person flow runs end to end on a bench prototype.",
     "decisions": [
       "Authority stays off the device. The lock verifies a signed grant and the decision lives on the server, where it can be audited and patched.",
@@ -660,6 +658,7 @@
   },
   {
     "slug": "intrusion-panel",
+    "status": "commercial, in the field",
     "title": "Branch alarm panel",
     "lane": "iot",
     "eyebrow": "Part of the branch intrusion platform · 850+ panels",
@@ -669,9 +668,9 @@
     "built": "A panel board built around an ESP32, with a firmware runtime that decides locally and a separate network worker that reports to the cloud. The firmware went from one 2,158-line sketch to five separate projects, each with its own tests that run on a PC.",
     "decisions": [
       "The panel decides, the cloud is informed. No network call sits in the alarm path.",
-      "Two cores with separate jobs. The panel runtime and the network worker run apart, so a stalled link cannot hold up a siren.",
+      "Two cores with separate jobs. The panel runtime and the network worker run apart, so a stalled link does not hold up a siren.",
       "Ethernet first, Wi-Fi as the fallback, so one failed link does not cut reporting.",
-      "A small outbox with a fixed size, so a long outage cannot exhaust memory.",
+      "A small outbox with a fixed size, so a long outage does not exhaust memory.",
       "One sketch became five tested projects, so each hardware generation can change without breaking the others."
     ],
     "results": [
@@ -704,8 +703,8 @@
           "l": "firmware tests that run on a PC, none failing"
         },
         {
-          "n": "16",
-          "l": "zone inputs on the current panel generation"
+          "n": "3",
+          "l": "hardware generations, V2 to V4"
         },
         {
           "n": "2",
@@ -747,7 +746,7 @@
             "nodes": [
               {
                 "b": "Zone inputs",
-                "s": "16 on the current generation, read through two I/O expanders"
+                "s": "Wired inputs from the branch"
               },
               {
                 "b": "Keypad",
@@ -760,7 +759,7 @@
             "nodes": [
               {
                 "b": "Panel runtime",
-                "s": "Reads inputs, decides, drives the relay, buzzer and hooters",
+                "s": "Reads inputs, decides, drives the sounders",
                 "kind": "core"
               },
               {
@@ -800,7 +799,7 @@
             "sub": "MQTT"
           }
         ],
-        "foot": "The runtime never waits for the worker. The worker never changes an alarm decision."
+        "foot": "The runtime does not wait for the worker, and the worker does not change alarm decisions."
       },
       "blocks": [
         {
@@ -814,11 +813,11 @@
             },
             {
               "h": "Outputs are local",
-              "t": "The relay, buzzer and the two hooter outputs are driven by the runtime. They do not depend on the link being up."
+              "t": "The sounders are driven by the runtime. They do not depend on the link being up."
             },
             {
               "h": "Events wait in a small outbox",
-              "t": "If the link is down, events are held in a fixed-size outbox and sent when it returns. It lives in memory, so a power loss clears it."
+              "t": "If the link is down, events are held in a fixed-size outbox and sent when it returns."
             },
             {
               "h": "Ethernet first",
@@ -842,7 +841,7 @@
             },
             {
               "h": "Input expanders",
-              "t": "Two I/O expanders on the I2C bus give the current generation its 16 zone inputs."
+              "t": "I/O expanders on the board take the wired inputs from the branch."
             },
             {
               "h": "Display and clock",
@@ -871,7 +870,7 @@
         {
           "h": "A fixed-size outbox",
           "why": "A long outage should not exhaust memory.",
-          "out": "Memory stays flat. The outbox is volatile, so it does not survive a power cut."
+          "out": "Memory stays flat."
         },
         {
           "h": "Five tested projects, not one sketch",
@@ -902,7 +901,7 @@
       "status": [
         {
           "k": "Panel hardware",
-          "v": "In service in 850+ branches. Fabrication was done by others.",
+          "v": "850+ panels supplied to the client. Fabrication was done by others.",
           "s": "built",
           "l": "In service"
         },
@@ -923,6 +922,7 @@
   },
   {
     "slug": "intrusion-keypad",
+    "status": "commercial, in the field",
     "title": "Branch alarm keypad",
     "lane": "iot",
     "eyebrow": "Part of the branch intrusion platform · two hardware generations",
@@ -965,10 +965,6 @@
           "l": "hardware generations in service"
         },
         {
-          "n": "6 s",
-          "l": "longest wait for the panel's acknowledgement"
-        },
-        {
           "n": "4",
           "l": "function keys with fixed roles"
         }
@@ -984,7 +980,7 @@
         },
         {
           "k": "Link to panel",
-          "v": "Serial, 9600 baud"
+          "v": "Wired serial"
         },
         {
           "k": "Fabrication",
@@ -1054,15 +1050,15 @@
           "steps": [
             {
               "h": "Read and debounce",
-              "t": "The expander reports the matrix. Firmware requires a 70 ms stable press and a 220 ms release before it accepts a key."
+              "t": "The expander reports the matrix. Firmware filters out switch bounce before it accepts a key."
             },
             {
               "h": "Send to the panel",
-              "t": "The command goes over the serial link as a short text frame."
+              "t": "The command goes to the panel over the wired link."
             },
             {
               "h": "Wait for the acknowledgement",
-              "t": "The keypad waits up to 6 seconds for the panel to confirm. If nothing arrives it says so on the display."
+              "t": "The keypad waits for the panel to confirm. If nothing arrives it says so on the display."
             },
             {
               "h": "Show the result",
@@ -1077,12 +1073,12 @@
           "h": "Working with old and new panels",
           "steps": [
             {
-              "h": "Older frames",
-              "t": "The earlier panels use a frame that carries eight zones."
+              "h": "Older format",
+              "t": "The earlier panels use the older message format."
             },
             {
-              "h": "Extended frames",
-              "t": "The newer panels carry sixteen zones. The V3 keypad understands both."
+              "h": "Extended format",
+              "t": "The newer panels use an extended format. The V3 keypad understands both."
             },
             {
               "h": "Mixed sites",
@@ -1101,12 +1097,12 @@
         {
           "h": "Debounce in firmware",
           "why": "Real switches bounce, and a double key press is worse than a slow one.",
-          "out": "A 70 ms press and a 220 ms release are required."
+          "out": "Press and release are timed separately."
         },
         {
           "h": "Always wait for an acknowledgement",
           "why": "A keypad that shows success it has not heard is dangerous.",
-          "out": "A 6 second timeout, then a visible message."
+          "out": "If no reply arrives, the keypad says so."
         },
         {
           "h": "One firmware, two message formats",
@@ -1128,7 +1124,7 @@
         },
         {
           "k": "Mixed generations",
-          "v": "The V3 keypad understands the extended frames and the older eight-zone frame.",
+          "v": "The V3 keypad understands both the extended format and the older one.",
           "s": "built",
           "l": "Designed in"
         },
@@ -1163,10 +1159,11 @@
   },
   {
     "slug": "building-operations-monitoring",
+    "status": "designed and simulated",
     "title": "Building operations monitoring",
     "lane": "iot",
     "eyebrow": "Designed and simulated · 2 custom boards",
-    "outcome": "A monitoring system for small buildings that never loses a record: a custom gateway, a room sensor and an operator dashboard, proven end to end in simulation before any board was built.",
+    "outcome": "A monitoring system for small buildings, built not to lose records: a custom gateway, a room sensor and an operator dashboard, tested end to end in simulation before any board was built.",
     "role": "Product owner and engineer: I set the scope and made the design decisions. AI coding assistants drafted much of the code and documents, and I directed and reviewed the work.",
     "problem": "Small buildings run pumps, meters and room sensors with no single view of them. The harder question is trust: when a reading stops, is the sensor dead or is the network down? A dashboard that shows an old value as current is worse than none.",
     "built": "A custom STM32 room sensor and an ESP32-S3 gateway, each with its own board and enclosure, plus a server and an operator dashboard. A simulated building stands in for the hardware, so the whole chain runs without it.",
@@ -1435,38 +1432,26 @@
   },
   {
     "slug": "ipl-cricket-analyst",
+    "status": "personal project",
     "title": "IPL Cricket Analyst",
     "lane": "ai",
     "eyebrow": "49 of 50 correct",
     "outcome": "A natural-language SQL analyst over 278k+ deliveries, with streamed answers and charts.",
-    "role": "Personal project. The public repository documents the implementation.",
-    "problem": "Questions over cricket delivery data needed a path from plain language to checked SQL and useful results.",
-    "built": "The application retrieves examples, generates and validates SQL, then queries PostgreSQL. It streams answers and can create Vega-Lite charts on demand.",
-    "decisions": [
-      "Example retrieval uses ChromaDB. The source materials do not record an alternative considered.",
-      "Generated SQL is validated before execution. The source materials do not record an alternative considered.",
-      "Charts are produced on demand with Vega-Lite. The source materials do not record an alternative considered."
-    ],
-    "results": [
-      "278k+ deliveries",
-      "9 PostgreSQL tables",
-      "49 of 50 correct (98%) on a 50-question evaluation"
-    ],
-    "next": "No further change has been specified in the supplied source material.",
-    "stack": [
-      "FastAPI",
-      "LangChain",
-      "ChromaDB",
-      "PostgreSQL",
-      "Next.js",
-      "Vega-Lite"
-    ],
+    "role": "Personal project. The code is in a public repository.",
+    "problem": "Cricket data answers a lot of questions, but only if you can write SQL and know the scoring rules. A strike rate or an economy figure worked out the naive way is simply wrong.",
+    "built": "A question in plain English becomes SQL that is checked before it runs against PostgreSQL. The answer streams back with the SQL, a short insight and, when asked, a chart. Follow-ups such as “show that as a chart” work.",
+    "decisions": ["A written cricket rules specification and worked SQL examples are retrieved for each question, so scoring rules are applied correctly.", "Only SELECT statements run, after input validation and a second check of what the SQL means.", "A failed query is corrected and retried, and repeated model failures trip a circuit breaker.", "Results stream as they are ready: SQL first, then the answer, insights and chart."],
+    "results": ["49 of 50 correct (98%) on a 50-question evaluation", "278k+ deliveries in 9 PostgreSQL tables", "443 backend unit tests and 27 frontend tests"],
+    "next": "One evaluation question still fails. Access is a single API key, so it needs proper user sign-in before real multi-user use.",
+    "stack": ["FastAPI", "LangChain", "ChromaDB", "PostgreSQL", "Redis", "Next.js", "Vega-Lite", "OpenAI"],
     "diagram": "ipl",
     "repo": "https://github.com/Sandhu93/nl2sql-agent",
+    "steps": ["The question is checked, and a repeated one is answered from cache.", "Words like “his” or “that season” are resolved from the conversation.", "The relevant tables, cricket rules and example queries are retrieved.", "The model writes SQL, which is validated and then run.", "The answer, insight and chart are produced in parallel and streamed back."],
     "imageLabel": "Illustration"
   },
   {
     "slug": "operations-ai-assistants",
+    "status": "in regular use, five people",
     "title": "Operations AI assistants",
     "lane": "ai",
     "eyebrow": "Five regular users",
@@ -1475,9 +1460,9 @@
     "problem": "Teams needed answers from device shipment, SIM, repair, stage, invoice and device records without searching spreadsheets by hand.",
     "built": "The assistants use LangGraph, LangChain, a vector database and tool calling, behind FastAPI with OpenAI and Gemini. One assistant covers device operations; the other covers invoices and device records.",
     "decisions": [
-      "The assistants retrieve from Google Drive and Sheets. The source materials do not record an alternative considered.",
-      "A vector database and tool calling support retrieval and actions. The source materials do not record an alternative considered.",
-      "FastAPI serves the assistant workflow. The source materials do not record an alternative considered."
+      "The assistants retrieve from Google Drive and Sheets.",
+      "A vector database and tool calling support retrieval and actions.",
+      "FastAPI serves the assistant workflow."
     ],
     "results": [
       "Five regular users",

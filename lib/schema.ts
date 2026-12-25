@@ -80,7 +80,7 @@ export function caseStudySchema(p: Project) {
   };
 }
 
-export function servicesSchema(items: { name: string; description: string; slug: string }[]) {
+export function servicesSchema(items: { name: string; description: string; slug?: string }[]) {
   const url = `${SITE_URL}/services`;
   return {
     '@context': 'https://schema.org',
@@ -93,7 +93,7 @@ export function servicesSchema(items: { name: string; description: string; slug:
         provider: { '@id': ORG_ID },
         areaServed: ['Kochi', 'Bengaluru', 'India', 'Remote'],
         url,
-        isRelatedTo: { '@type': 'Article', url: `${SITE_URL}/work/${s.slug}` },
+        ...(s.slug ? { isRelatedTo: { '@type': 'Article', url: `${SITE_URL}/work/${s.slug}` } } : {}),
       })),
       breadcrumbs([['Home', SITE_URL], ['Services', url]]),
     ],
