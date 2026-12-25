@@ -6,6 +6,13 @@ services:
     volumes:
       - .:/app
       - portfolio_node_modules:/app/node_modules
+    # webpack dev server: Turbopack ran out of memory watching the whole folder under a 3 GB WSL cap
+    command: ["npm", "run", "dev", "--", "--webpack", "--hostname", "0.0.0.0"]
+    # keep the dev watcher out of folders the site never reads
+    tmpfs:
+      - /app/.git
+      - /app/.capture
+      - /app/3DModels
     environment:
       NEXT_TELEMETRY_DISABLED: "1"
 

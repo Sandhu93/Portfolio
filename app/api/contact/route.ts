@@ -1,14 +1,6 @@
-import {NextResponse} from 'next/server';
-const destination='sandeep@techembers.com';const categories=new Set(['GenAI for an IoT product','Firmware or hardware','Full-stack or AI product','Something else']);
-export async function POST(request:Request){
- if(Number(request.headers.get('content-length'))>8192)return NextResponse.json({error:'Request is too large.'},{status:413});
- if(process.env.NODE_ENV==='production'&&request.headers.get('origin')!==new URL(request.url).origin)return NextResponse.json({error:'Request origin is not allowed.'},{status:403});
- let body:Record<string,unknown>;try{body=await request.json()}catch{return NextResponse.json({error:'Invalid request.'},{status:400})}
- const name=typeof body.name==='string'?body.name.trim():'';const email=typeof body.email==='string'?body.email.trim():'';const category=typeof body.category==='string'?body.category.trim():'';const message=typeof body.message==='string'?body.message.trim():'';
- if(body.website)return NextResponse.json({error:'Message could not be sent.'},{status:400});
- if(name.length<1||name.length>100||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!categories.has(category)||message.length<10||message.length>5000)return NextResponse.json({error:'Check the name, email and message fields.'},{status:400});
- const secret=process.env.TURNSTILE_SECRET_KEY;if(!secret)return NextResponse.json({error:'Secure form delivery is not configured yet. Please email sandeep@techembers.com.'},{status:503});
- const form=new URLSearchParams({secret,response:typeof body.turnstileToken==='string'?body.turnstileToken:''});const challenge=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:form,cache:'no-store'});const verification=await challenge.json() as {success:boolean;hostname?:string};if(!verification.success||verification.hostname&&verification.hostname!==new URL(request.url).hostname)return NextResponse.json({error:'Security check failed. Please try again.'},{status:400});
- const apiKey=process.env.RESEND_API_KEY,from=process.env.CONTACT_FROM_EMAIL;if(!apiKey||!from)return NextResponse.json({error:'Email delivery is not configured yet. Please email sandeep@techembers.com.'},{status:503});
- const sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${apiKey}`,'content-type':'application/json'},body:JSON.stringify({from,to:[destination],reply_to:email,subject:`Portfolio enquiry: ${category}`,text:`Name: ${name}\nEmail: ${email}\nProject: ${category}\n\n${message}`}),cache:'no-store'});if(!sent.ok)return NextResponse.json({error:'The message could not be delivered. Please email sandeep@techembers.com.'},{status:502});return NextResponse.json({ok:true});
+import { handleContact, type ContactEnv } from '@/lib/contact-handler';
+
+// Local preview and Docker only. On Cloudflare the same handler runs in worker/index.ts.
+export async function POST(request: Request) {
+  return handleContact(request, process.env as ContactEnv, { strictOrigin: process.env.NODE_ENV === 'production' });
 }

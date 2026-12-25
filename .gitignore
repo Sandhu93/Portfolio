@@ -7,3 +7,9 @@ out/
 
 # raw KiCad exports (include unblurred client/prototype layouts); only public/models ships
 /3DModels/
+
+.api-held/
+.wrangler/
+
+# list of names that must never appear in public content
+.private-terms

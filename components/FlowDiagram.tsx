@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 const flows:Record<string,string[]>={
- intrusion:['16 sensors · ESP32 panel','FreeRTOS · day and night logic','Keypad module · UART','Ethernet · Wi-Fi fallback','MQTT · every 3 min + each event','AWS EC2 · Node.js + MongoDB','Cloudflare · React dashboard','Controlling hubs + security personnel'],
+ intrusion:['Sensors · ESP32 panel','FreeRTOS · local decision logic','Keypad module · UART','Ethernet · Wi-Fi fallback','MQTT · heartbeat + each event','AWS · Node.js + MongoDB','Cloudflare · Vue dashboard','Controlling hubs + security personnel'],
  lock:['Phone 1 + phone 2','BLE','ESP32-S3 lock','MQTT','Django server · mobile app · web dashboard','Unlock after both authorizations'],
  assistants:['Google Drive + Sheets','Ingestion · vector database','LangGraph agent · tool calling','LangChain · OpenAI · Gemini · FastAPI','Natural-language question → requested answer','MongoDB device status · in development'],
  ipl:['Natural-language question','ChromaDB example retrieval','SQL generation','SQL validation','PostgreSQL','Streamed answer · insights · Vega-Lite chart']

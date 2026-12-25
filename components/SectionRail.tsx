@@ -6,8 +6,7 @@ import { useEffect, useRef } from 'react';
 const STOPS = [
   { id: 'intro', label: 'Intro' },
   { id: 'services', label: 'Services' },
-  { id: 'work', label: 'Work' },
-  { id: 'hardware', label: 'Hardware' },
+  { id: 'work', label: 'Case studies' },
   { id: 'contact', label: 'Contact' }
 ];
 

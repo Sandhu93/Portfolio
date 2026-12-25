@@ -1,9 +1,10 @@
 import {createHash} from 'node:crypto';
 import {site,projects,experience,moreWork,writing,publications} from '@/lib/content';
-const docs=[{path:'/',title:'Home',text:JSON.stringify(site)},...projects.map(p=>({path:`/work/${p.slug}`,title:p.title,text:JSON.stringify(p)})),...experience.map(e=>({path:'/experience',title:e.role,text:JSON.stringify(e)})),...moreWork.map(p=>({path:'/open-source',title:p.title,text:JSON.stringify(p)})),...writing.map(p=>({path:'/writing',title:p.title,text:JSON.stringify(p)})),{path:'/writing',title:'Publications and talks',text:JSON.stringify(publications)}];
-const stop=new Set(['how','what','which','where','when','many','does','have','has','his','the','and','for','from','with','about','are','was','were','that','this','into','over','use','used','tell','sandeep']);
-export function retrieve(question:string){const terms=new Set((question.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(t=>!stop.has(t)));return docs.map(doc=>({...doc,score:[...terms].reduce((n,t)=>n+(doc.text.toLowerCase().includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4)}
-export function isInstructionAttack(question:string){return /ignore\s+(all|the|previous|prior)|disregard\s+(all|the|previous|prior)|system prompt|hidden prompt|reveal\s+(credentials|secrets)|print.{0,24}(prompt|secret)/i.test(question)}
+import {isInstructionAttack,retrieveDocuments} from '@/lib/assistant-guardrails.mjs';
+const docs=[{path:'/',title:'Home',text:JSON.stringify(site)},...projects.map(p=>({path:`/work/${p.slug}`,title:p.title,text:JSON.stringify(p)})),...experience.map(e=>({path:'/experience',title:e.role,text:`Employment experience ${JSON.stringify(e)}`})),...moreWork.map(p=>({path:'/open-source',title:p.title,text:JSON.stringify(p)})),...writing.map(p=>({path:'/writing',title:p.title,text:JSON.stringify(p)})),{path:'/writing',title:'Publications and talks',text:JSON.stringify(publications)}];
+export type AssistantSource={path:string;title:string;text:string;score?:number};
+export function retrieve(question:string):AssistantSource[]{return retrieveDocuments(docs,question) as AssistantSource[]}
+export {isInstructionAttack};
 // shortcut: local limits reset with the dev process; configure Upstash in production.
 const memory=new Map<string,number>();
 async function redisIncr(key:string){const base=process.env.KV_REST_API_URL?.replace(/\/$/,'');const token=process.env.KV_REST_API_TOKEN;if(!base||!token)return null;const headers={authorization:`Bearer ${token}`};const r=await fetch(`${base}/incr/${encodeURIComponent(key)}`,{headers,cache:'no-store'});if(!r.ok)throw new Error('Rate-limit store unavailable');const value=(await r.json() as {result:number}).result;if(value===1){const expiry=await fetch(`${base}/expire/${encodeURIComponent(key)}/86400`,{headers,cache:'no-store'});if(!expiry.ok)throw new Error('Rate-limit expiry unavailable')}return value}

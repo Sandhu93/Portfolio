@@ -1,0 +1,16 @@
+{
+  // One Worker serves the static site (out/) and the contact API. Static requests are free and do not run the Worker.
+  "name": "sandeep-portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-15",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Secrets (set in the dashboard or with `npx wrangler secret put NAME`, never in this file):
+  //   TURNSTILE_SECRET_KEY, RESEND_API_KEY, CONTACT_FROM_EMAIL
+}

@@ -1,6 +1,1501 @@
 [
-  {"slug":"branch-intrusion-platform","title":"Branch intrusion-detection platform","lane":"iot","eyebrow":"850+ branches · 99% uptime","outcome":"An ESP32 system I designed is live across 850+ branches of a publicly listed NBFC.","role":"System design, panel and keypad firmware, hardware design, and AWS cloud operations. Hardware fabrication was done by others.","problem":"A distributed branch network needed reliable intrusion detection, local day/night sensor logic, and event reporting to a central dashboard.","built":"I designed the system, wrote the ESP32 panel and keypad firmware with FreeRTOS and UART, and designed the hardware. Devices report to the cloud over MQTT; Ethernet is primary with Wi-Fi fallback.","decisions":["The panel evaluates its 16 sensors locally. The source materials do not record an alternative considered.","The network uses Ethernet with Wi-Fi fallback. The source materials do not record an alternative considered.","Devices report every 3 minutes and on each event. The source materials do not record an alternative considered."],"results":["Live at 850+ branches","99% uptime; no measurement period supplied","Alert latency reduced from about 1 s to 0.5 s or less","16 sensors"],"next":"No further change has been specified in the supplied source material.","stack":["ESP32","FreeRTOS","UART","MQTT","AWS EC2","Node.js","MongoDB","React"],"diagram":"intrusion","repo":null,"imageLabel":"Illustration"},
-  {"slug":"dual-authorization-smart-lock","title":"Dual-authorization smart lock","lane":"iot","eyebrow":"In development","outcome":"A two-person unlock flow for a safe lock, with BLE from phones to lock and MQTT to the server.","role":"Firmware, backend, mobile app and web dashboard are in the described project scope.","problem":"The safe lock is designed to require authorization from two people before it unlocks.","built":"An ESP32-S3 lock communicates with phones over BLE and the server over MQTT. The backend uses Django with a mobile app and web dashboard.","decisions":["Two authorizations are required before unlock. The source materials do not record an alternative considered.","Phones connect to the lock over BLE. The source materials do not record an alternative considered.","The lock connects to the server over MQTT. The source materials do not record an alternative considered."],"results":["In development"],"next":"The project is in development.","stack":["ESP32-S3","BLE","MQTT","Django","Mobile app","Web dashboard"],"diagram":"lock","repo":null,"imageLabel":"Illustration"},
-  {"slug":"operations-ai-assistants","title":"Operations AI assistants","lane":"ai","eyebrow":"Five regular users","outcome":"Two assistants answer natural-language questions over operational records in Drive and Sheets.","role":"I built the assistants and the retrieval and tool-calling workflow.","problem":"Teams needed answers from device shipment, SIM, repair, stage, invoice and device records without searching spreadsheets by hand.","built":"The assistants use LangGraph, LangChain, a vector database and tool calling, behind FastAPI with OpenAI and Gemini. One assistant covers device operations; the other covers invoices and device records.","decisions":["The assistants retrieve from Google Drive and Sheets. The source materials do not record an alternative considered.","A vector database and tool calling support retrieval and actions. The source materials do not record an alternative considered.","FastAPI serves the assistant workflow. The source materials do not record an alternative considered."],"results":["Five regular users","Live device status from MongoDB is in development"],"next":"Connecting live device status from MongoDB is in development.","stack":["LangGraph","LangChain","Vector database","FastAPI","OpenAI","Gemini","Google Drive","Google Sheets"],"diagram":"assistants","repo":null,"imageLabel":"Illustration"},
-  {"slug":"ipl-cricket-analyst","title":"IPL Cricket Analyst","lane":"ai","eyebrow":"49 of 50 correct","outcome":"A natural-language SQL analyst over 278k+ deliveries, with streamed answers and charts.","role":"Personal project. The public repository documents the implementation.","problem":"Questions over cricket delivery data needed a path from plain language to checked SQL and useful results.","built":"The application retrieves examples, generates and validates SQL, then queries PostgreSQL. It streams answers and can create Vega-Lite charts on demand.","decisions":["Example retrieval uses ChromaDB. The source materials do not record an alternative considered.","Generated SQL is validated before execution. The source materials do not record an alternative considered.","Charts are produced on demand with Vega-Lite. The source materials do not record an alternative considered."],"results":["278k+ deliveries","9 PostgreSQL tables","49 of 50 correct (98%) on a 50-question evaluation"],"next":"No further change has been specified in the supplied source material.","stack":["FastAPI","LangChain","ChromaDB","PostgreSQL","Next.js","Vega-Lite"],"diagram":"ipl","repo":"https://github.com/Sandhu93/nl2sql-agent","imageLabel":"Illustration"}
+  {
+    "slug": "branch-intrusion-platform",
+    "title": "Branch intrusion-detection platform",
+    "lane": "iot",
+    "eyebrow": "850+ panels · 99% uptime",
+    "outcome": "An ESP32 system I designed has more than 850 panels supplied to a publicly listed NBFC.",
+    "role": "System design, panel and keypad firmware, hardware design, and the cloud and dashboard. Hardware fabrication was done by others.",
+    "problem": "The branches ran a third-party intrusion system. The vendor held the data, the firmware could not be changed for the client's rules, and the subscription cost rose every year. The goal was a system the client owns: its own panel, its own data and its own rules.",
+    "built": "I designed the system and the board, wrote the firmware for the panel and its keypads, and took over the backend and dashboard when the third-party arrangement ended. Panels report over MQTT, with Ethernet as the main link and Wi-Fi as the fallback.",
+    "decisions": [
+      "The panel decides, the cloud is informed. A branch has to alarm when the internet is down, so no network call sits in the alarm path.",
+      "Ethernet first. Wi-Fi was unreliable in many branches, so a wired link carries the traffic when it is present and Wi-Fi covers when it is not.",
+      "A fixed heartbeat, with events sent at once. The plan is for 5,000+ branches, so how often devices report decides the AWS bill.",
+      "Hardware designed in-house. The board handles power, sensor and output integration, and sits in a tamper-proof enclosure.",
+      "Tests before behaviour. The logic was moved where a PC could test it before any behaviour changed."
+    ],
+    "results": [
+      "850+ panels supplied to the client, monitored through one dashboard with scoped access for each hub.",
+      "More than 550 firmware tests, plus 54 backend and 43 frontend automated checks on the access work.",
+      "Alert latency cut from about 1 s to 0.5 s or less, measured at the panel and in the cloud with staged scenarios in a controlled setup, then confirmed in the field.",
+      "99% uptime over about two years, covering the panel and the dashboard."
+    ],
+    "next": "Detailed engineering follow-ups are not published.",
+    "stack": [
+      "ESP32",
+      "FreeRTOS",
+      "Ethernet",
+      "UART",
+      "MQTT",
+      "PlatformIO",
+      "Node.js",
+      "MongoDB",
+      "AWS",
+      "Nuxt (Vue)",
+      "Cloudflare",
+      "GitHub Actions"
+    ],
+    "diagram": "intrusion",
+    "repo": null,
+    "imageLabel": "Illustration",
+    "story": {
+      "kpis": [
+        {
+          "n": "850+",
+          "l": "panels supplied to the client"
+        },
+        {
+          "n": "99%",
+          "l": "uptime over about two years"
+        },
+        {
+          "n": "≤0.5 s",
+          "l": "alert latency, down from about 1 s"
+        },
+        {
+          "n": "550+",
+          "l": "firmware unit tests"
+        }
+      ],
+      "compare": [
+        {
+          "k": "Data",
+          "a": "Held by the vendor",
+          "b": "Owned by the client"
+        },
+        {
+          "k": "Rules",
+          "a": "Fixed by the vendor",
+          "b": "The client's own rules, in firmware I control"
+        },
+        {
+          "k": "Cost",
+          "a": "Subscription that rose every year",
+          "b": "A client-owned platform on AWS"
+        }
+      ],
+      "ownership": [
+        {
+          "k": "Hardware design",
+          "w": "me"
+        },
+        {
+          "k": "Panel firmware",
+          "w": "me"
+        },
+        {
+          "k": "Keypad firmware",
+          "w": "me"
+        },
+        {
+          "k": "Backend",
+          "w": "took"
+        },
+        {
+          "k": "Dashboard",
+          "w": "took"
+        },
+        {
+          "k": "Board fabrication",
+          "w": "others"
+        }
+      ],
+      "build": [
+        {
+          "k": "Panel",
+          "t": "An ESP32 on FreeRTOS that decides, sounds the alarm and keeps its own state."
+        },
+        {
+          "k": "Keypad",
+          "t": "A keypad on a serial link, with firmware I wrote for two hardware generations."
+        },
+        {
+          "k": "Cloud",
+          "t": "Node.js and MongoDB on AWS, fed by an MQTT broker."
+        },
+        {
+          "k": "Dashboard",
+          "t": "A Vue (Nuxt) PWA with live status, alerts, reports and role-based access for each hub."
+        }
+      ],
+      "decisionsTable": [
+        {
+          "h": "Panel decides",
+          "why": "A branch must alarm when the internet is down.",
+          "out": "No network call in the alarm path."
+        },
+        {
+          "h": "Ethernet first",
+          "why": "Wi-Fi was unreliable in many branches.",
+          "out": "Wired when present, Wi-Fi as fallback."
+        },
+        {
+          "h": "Fixed heartbeat",
+          "why": "At 5,000+ branches, report rate sets the AWS bill.",
+          "out": "Events still go out at once."
+        },
+        {
+          "h": "In-house board",
+          "why": "Power, sensors and outputs on one board, in a tamper-proof enclosure.",
+          "out": "Hardware we control."
+        },
+        {
+          "h": "Tests first",
+          "why": "The old firmware could not be tested on a PC.",
+          "out": "556 unit tests across five projects."
+        }
+      ],
+      "tests": [
+        {
+          "k": "Old panel V2",
+          "v": 125
+        },
+        {
+          "k": "New panel V3",
+          "v": 140
+        },
+        {
+          "k": "New panel V4",
+          "v": 194,
+          "now": true
+        },
+        {
+          "k": "Keypad V2",
+          "v": 46
+        },
+        {
+          "k": "Keypad V3",
+          "v": 51,
+          "now": true
+        }
+      ],
+      "firmware": {
+        "before": {
+          "n": "2,158",
+          "l": "lines in one sketch"
+        },
+        "after": {
+          "n": "5",
+          "l": "modular projects, tested on a PC"
+        },
+        "t": "Each fix came in small steps, tests first, with a change-log entry for every change."
+      },
+      "cloud": [
+        {
+          "h": "Took it over",
+          "t": "Moved the backend to its own deployment after comparing it with the live one, and put the dashboard on Cloudflare."
+        },
+        {
+          "h": "Hardened it",
+          "t": "Reviewed the backend's security and fixed what I found. Upgraded the dashboard framework and added tests and CI."
+        },
+        {
+          "h": "Scoped access",
+          "t": "Permissions decide what a user can do. Grants decide which hubs and devices. Both must pass."
+        },
+        {
+          "h": "Audited the data",
+          "t": "A read-only check of branch records before enforcement, so no real device would be hidden. Labels fixed first."
+        },
+        {
+          "h": "Released safely",
+          "t": "Backend first, then frontend. Scoped access is enforced in production, and only affected sessions reload."
+        }
+      ],
+      "latency": {
+        "before": 1.0,
+        "after": 0.5,
+        "note": "Measured at the panel and in the cloud with staged scenarios in a controlled setup, then confirmed in the field."
+      }
+    }
+  },
+  {
+    "slug": "muscle-stimulator-therapy-app",
+    "title": "Muscle stimulator and therapy app",
+    "lane": "iot",
+    "eyebrow": "Client project · in progress · 3 phases delivered on time",
+    "outcome": "A therapy app for a rehabilitation company, plus a design for its own handheld stimulator. When a patient's joint reaches a goal angle, the app tells the device to stimulate the muscle. Three phases are done, on the client's schedule, and work continues.",
+    "role": "Lead engineer. I scoped each phase, made the design decisions and delivered the work. AI coding assistants drafted much of the code and documents; I directed and reviewed them.",
+    "problem": "The client wanted stimulation therapy inside its own tablet and VR software. The patient moves a joint, and when it passes a goal angle the device stimulates the muscle to help finish the movement. A wrong command can hurt someone, so every command has to be checked before it reaches the device.",
+    "built": "A Bluetooth library for Android that talks to the existing stimulator, a six-screen therapy app on top of it, and a design for a handheld stimulator of the client's own: schematic, placed board, enclosure, firmware core and documents.",
+    "decisions": [
+      "One route to the device. Every command goes through the same checks.",
+      "Refuse a bad command and say why. Never change the level quietly.",
+      "Simulate first, so the app and its tests do not wait for hardware.",
+      "Put a safety latch in the stimulator hardware, so a crashed processor cannot leave the output on.",
+      "Keep the existing Bluetooth messages, so one app drives both stimulators."
+    ],
+    "results": [
+      "Three phases delivered on the client's schedule. Work continues.",
+      "118,729 firmware checks pass on a PC, and none fail.",
+      "21 automated app tests pass. Scan, connect, battery and joint angle work with a real stimulator.",
+      "The stimulator design has a 4-layer board with 182 parts placed, an enclosure, and 12 documents that pass a consistency check."
+    ],
+    "next": "First stimulation test on a charged device, then route and build the board and run the bench tests.",
+    "stack": [
+      "Unity",
+      "C#",
+      "Android BLE",
+      "nRF52840",
+      "Zephyr",
+      "KiCad",
+      "FreeCAD"
+    ],
+    "diagram": "stimulation",
+    "repo": null,
+    "imageLabel": "Illustration",
+    "fesStory": {
+      "kpis": [
+        {
+          "n": "3 of 3",
+          "l": "phases delivered on the client's schedule. Work continues."
+        },
+        {
+          "n": "118,729",
+          "l": "firmware checks run on a PC, none failed"
+        },
+        {
+          "n": "7",
+          "l": "rules a command must pass before the device is told to stimulate"
+        },
+        {
+          "n": "75 mA",
+          "l": "hardware current limit in the stimulator design, separate from the firmware"
+        }
+      ],
+      "facts": [
+        {
+          "k": "Client",
+          "v": "Rehabilitation technology company"
+        },
+        {
+          "k": "Stage",
+          "v": "In progress"
+        },
+        {
+          "k": "Runs on",
+          "v": "Android phones and tablets"
+        },
+        {
+          "k": "Link",
+          "v": "Bluetooth Low Energy"
+        },
+        {
+          "k": "Output (design)",
+          "v": "1 channel, up to 60 mA"
+        }
+      ],
+      "phases": [
+        {
+          "h": "Phase 1 · Device link",
+          "t": "A Bluetooth library for Android. It scans, connects, and reads battery level and joint angle from the existing stimulator. A simulated device lets the app run with no hardware."
+        },
+        {
+          "h": "Phase 2 · Therapy app",
+          "t": "Six screens: connect, choose an activity, set start and goal angles, run a session, see the result. Each time the joint reaches the goal, the app sends one stimulation."
+        },
+        {
+          "h": "Phase 3 · Stimulator design",
+          "t": "A design for the client's own handheld stimulator: schematic, a placed four-layer board, a printed enclosure, firmware core and 12 documents. Scripts check the documents and the safety logic."
+        }
+      ],
+      "phaseNote": "The client asked for these three on a schedule, and all three were delivered on time.",
+      "shots": [
+        {
+          "src": "/media/stim-platform/exploded.webp",
+          "w": 1600,
+          "h": 1280,
+          "alt": "Exploded 3D view of the stimulator: lid, display window, OLED module, main circuit board, base with battery bay, power and level keys, and the 22 mm strap that runs under the base",
+          "cap": "Exploded CAD view of the stimulator. The board is the KiCad design; its parts are simple blocks sized from the footprints. The 22 mm strap is a plain band, not a designed part.",
+          "wide": true
+        },
+        {
+          "src": "/media/stim-platform/screen-flow.webp",
+          "w": 1600,
+          "h": 960,
+          "alt": "Flow between the six working screens of the therapy app",
+          "cap": "The therapy app's six working screens, and when the Start button is allowed.",
+          "wide": true
+        },
+        {
+          "src": "/media/stim-platform/safety-chain.webp",
+          "w": 1600,
+          "h": 756,
+          "alt": "Hardware safety chain: four fault signals and the STOP key feed a latch that switches the output off",
+          "cap": "In the stimulator design, four fault signals and the STOP key switch the output off without any firmware.",
+          "wide": true
+        },
+        {
+          "src": "/media/stim-platform/pulse-timing.webp",
+          "w": 1600,
+          "h": 1018,
+          "alt": "Timing diagram of one biphasic pulse and a ramped pulse train",
+          "cap": "Timing of one pulse and a pulse train. Hardware timers produce every edge, so the processor is not in the way.",
+          "wide": true
+        }
+      ],
+      "safety": [
+        {
+          "h": "One route to the device",
+          "t": "Every command goes through one function. No other code writes to the stimulator."
+        },
+        {
+          "h": "Refuse with a reason",
+          "t": "A command that breaks a rule is turned down and the app is told why: emergency stop, not connected, level out of range, above the cap, battery low, no recent joint data, or too soon after the last one. The level is never quietly changed."
+        },
+        {
+          "h": "Stimulation times out",
+          "t": "A stimulation ends by itself after 3 seconds unless another command arrives. A stop is also sent when the link drops, the screen closes or the app is paused."
+        },
+        {
+          "h": "Emergency stop",
+          "t": "The device layer has an emergency stop that stays on until someone resets it. Until then it refuses every command."
+        }
+      ],
+      "limits": [
+        {
+          "k": "Normal maximum (level 10)",
+          "v": 20
+        },
+        {
+          "k": "Firmware limit",
+          "v": 60
+        },
+        {
+          "k": "Hardware trip",
+          "v": 75
+        }
+      ],
+      "limitsNote": "Design values. The hardware trip switches the output off even if the firmware has crashed. The board is not built yet, so this has not been measured.",
+      "decisionsTable": [
+        {
+          "h": "One route to the device",
+          "why": "It is easier to prove one checked route than many.",
+          "out": "Every command passes the same seven rules, and every refusal has a reason."
+        },
+        {
+          "h": "Refuse, don't adjust",
+          "why": "An out-of-range request usually means a bug somewhere else.",
+          "out": "The caller is told why, and the level is never changed behind its back."
+        },
+        {
+          "h": "Simulate first",
+          "why": "The app and its tests should not wait for hardware.",
+          "out": "The whole app runs in the editor and as a desktop preview, and the tests finish in seconds."
+        },
+        {
+          "h": "Safety latch in hardware",
+          "why": "A crashed processor must not leave the output on.",
+          "out": "Over-current, over-voltage, a watchdog and the STOP key each trip a latch that needs no firmware."
+        },
+        {
+          "h": "Keep the Bluetooth messages",
+          "why": "The client's app should not change for new hardware.",
+          "out": "One app can drive the existing stimulator and the new design."
+        }
+      ],
+      "evidence": [
+        {
+          "k": "Firmware core",
+          "v": "118,729 checks on a PC: message formats, safety rules, pulse plan, clock sync and the battery table. None failed.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Safety logic",
+          "v": "43 checks on a logic model of the hardware safety chain. Any single fault turns the output off, and a reset does not release it while the fault is still there.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "App",
+          "v": "21 automated tests on the command bytes, the safety rules and the session logic.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Real stimulator",
+          "v": "Scan, connect, battery and live joint angle work on an Android phone with the real device.",
+          "s": "built",
+          "l": "Verified"
+        },
+        {
+          "k": "Documents",
+          "v": "12 documents and 15 diagrams pass a consistency check with no problems.",
+          "s": "built",
+          "l": "Passed"
+        }
+      ],
+      "status": [
+        {
+          "k": "Device link",
+          "v": "Delivered. Works with a real stimulator.",
+          "s": "built",
+          "l": "Delivered"
+        },
+        {
+          "k": "Therapy app",
+          "v": "Delivered. Six screens, installed on a test phone.",
+          "s": "built",
+          "l": "Delivered"
+        },
+        {
+          "k": "Stimulator design",
+          "v": "Rev A design done: schematic, placed board, enclosure, firmware core and documents.",
+          "s": "proto",
+          "l": "Designed"
+        },
+        {
+          "k": "First stimulation test",
+          "v": "A written checklist is ready for the first test on a charged device.",
+          "s": "open",
+          "l": "Next"
+        },
+        {
+          "k": "Board and app follow-ups",
+          "v": "Route and build the board, run the 16 bench tests, and add an emergency stop button to the session screen.",
+          "s": "open",
+          "l": "Planned"
+        },
+        {
+          "k": "Medical-device pathway",
+          "v": "Hazard table and standards list started. Review comes before any use outside supervised studies.",
+          "s": "open",
+          "l": "Planned"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dual-authorization-smart-lock",
+    "title": "Dual-authorization smart lock",
+    "lane": "iot",
+    "eyebrow": "In development · 4 components",
+    "outcome": "A smart lock that no single person can open: two enrolled people and an admin must agree, and a server makes the decision.",
+    "role": "Lead engineer: I designed and built the lock firmware, backend, phone app and dashboard. Once the prototype is complete, it moves to a junior team.",
+    "problem": "A commercial locker that no single person can open alone, first for banking. Trust is split across two enrolled people and an IT admin, and the decision is made on a server rather than on the device.",
+    "built": "An ESP32-S3 lock that verifies a signed grant, a Django backend that decides and keeps the audit trail, a React Native phone app and a Next.js admin dashboard. Phones reach the lock over BLE, and the backend reaches it over MQTT. The two-person flow runs end to end on a bench prototype.",
+    "decisions": [
+      "Authority stays off the device. The lock verifies a signed grant and the decision lives on the server, where it can be audited and patched.",
+      "Dependencies point one way. Transport and driver modules never call into the lock state machine.",
+      "Presence is not permission. A Bluetooth connection is a local signal, never the authority to unlock.",
+      "Admin review is a real control. An admin asks for a reason and can refuse, and approval alone unlocks nothing.",
+      "Fail closed. Timeouts, disconnects and bad frames all end locked.",
+      "Multi-tenant from the start. Every customer-owned record is tenant-scoped, and every unlock is written to a hash-chained audit log."
+    ],
+    "results": [
+      "In development: the two-person flow runs end to end on a bench prototype, not yet production.",
+      "93 automated tests across firmware, backend and phone app.",
+      "Four components built: lock firmware, backend, phone app and admin dashboard."
+    ],
+    "next": "Production hardening and pilot hardware come before any customer use.",
+    "stack": [
+      "ESP32-S3",
+      "ESP-IDF",
+      "BLE",
+      "MQTT",
+      "Django REST",
+      "PostgreSQL",
+      "React Native",
+      "Next.js",
+      "Docker"
+    ],
+    "diagram": "lock",
+    "repo": null,
+    "imageLabel": "Illustration",
+    "lockStory": {
+      "kpis": [
+        {
+          "n": "3",
+          "l": "parties agree on every unlock: two enrolled people and an admin"
+        },
+        {
+          "n": "4",
+          "l": "components built: lock, backend, phone app, dashboard"
+        },
+        {
+          "n": "93",
+          "l": "automated tests across firmware, backend and phone app"
+        },
+        {
+          "n": "Working",
+          "l": "two-person flow run end to end on the bench. In development, not yet production"
+        }
+      ],
+      "facts": [
+        {
+          "k": "First market",
+          "v": "Banking"
+        },
+        {
+          "k": "Design goal",
+          "v": "Hundreds of locks across many sites"
+        },
+        {
+          "k": "Status",
+          "v": "Bench prototype"
+        }
+      ],
+      "roles": [
+        {
+          "k": "Backend",
+          "v": "Decides",
+          "t": "Policy, admin review, grant signing and a hash-chained audit log. Requests move through an explicit state machine."
+        },
+        {
+          "k": "Lock",
+          "v": "Verifies",
+          "t": "Verifies a signed, short-lived grant, then acts. No signing key on the device."
+        },
+        {
+          "k": "Phone app",
+          "v": "Carries",
+          "t": "Proves presence over BLE and relays requests. Makes no trust decisions."
+        }
+      ],
+      "decisionsTable": [
+        {
+          "h": "Authority off the device",
+          "why": "Device logic is the hardest to patch and audit.",
+          "out": "The lock verifies a signed grant. The server decides."
+        },
+        {
+          "h": "One-way dependencies",
+          "why": "Transport and drivers should not know about authorization.",
+          "out": "BLE, MQTT and GPIO modules never call the state machine."
+        },
+        {
+          "h": "Presence is not permission",
+          "why": "A Bluetooth link says who is near, not who may open.",
+          "out": "The signed grant is the only authority."
+        },
+        {
+          "h": "Admin review",
+          "why": "A person should ask why and be able to say no.",
+          "out": "Approval alone unlocks nothing."
+        },
+        {
+          "h": "Fail closed",
+          "why": "A locker should not open on a fault or a dropped network.",
+          "out": "Timeouts, disconnects and bad frames end locked."
+        },
+        {
+          "h": "Tenant-scoped, audited",
+          "why": "One customer’s data must never mix with another’s.",
+          "out": "Scoped records and a hash-chained audit log."
+        }
+      ],
+      "status": [
+        {
+          "k": "Two-person flow",
+          "v": "Run end to end on the bench: two phones, the admin dashboard and the lock.",
+          "s": "built",
+          "l": "Demonstrated"
+        },
+        {
+          "k": "Lock firmware",
+          "v": "Bench prototype on an ESP32-S3. A relay stands in for the lock mechanism.",
+          "s": "proto",
+          "l": "Prototype"
+        },
+        {
+          "k": "Backend",
+          "v": "Request state machine, admin review, signed grants and audit trail.",
+          "s": "built",
+          "l": "Built"
+        },
+        {
+          "k": "Phone app",
+          "v": "Android app for the two-person flow.",
+          "s": "built",
+          "l": "Built"
+        },
+        {
+          "k": "Dashboard",
+          "v": "Admin review and live data from the backend.",
+          "s": "built",
+          "l": "Built"
+        },
+        {
+          "k": "Production",
+          "v": "Hardening and pilot hardware come before any customer use.",
+          "s": "open",
+          "l": "Open"
+        }
+      ],
+      "tests": [
+        {
+          "k": "Backend",
+          "v": 41
+        },
+        {
+          "k": "Lock firmware",
+          "v": 41
+        },
+        {
+          "k": "Phone app",
+          "v": 11
+        }
+      ],
+      "timeline": [
+        {
+          "m": "Jul 2026",
+          "h": "The lock",
+          "t": "BLE service, state machine and a bench actuator, tested on real hardware."
+        },
+        {
+          "m": "Sep 2026",
+          "h": "The system",
+          "t": "Backend, admin dashboard and phone app, with tenant-scoped data and live status."
+        },
+        {
+          "m": "Oct 2026",
+          "h": "Joined up",
+          "t": "The two-person flow run end to end on the bench, the dashboard hosted, and grants signed with a managed cloud key."
+        }
+      ],
+      "testNote": "Firmware logic runs on a PC, so malformed frames, timeouts and disconnects are tested without hardware."
+    }
+  },
+  {
+    "slug": "intrusion-panel",
+    "title": "Branch alarm panel",
+    "lane": "iot",
+    "eyebrow": "Part of the branch intrusion platform · 850+ panels",
+    "outcome": "The ESP32 panel that sits in each branch. It reads the zone inputs, sounds the alarm on its own, and reports every event to the cloud over Ethernet or Wi-Fi.",
+    "role": "Hardware design and all panel firmware, across three hardware generations. Fabrication was done by others.",
+    "problem": "A branch has to alarm when the internet is down, and a slow network must never delay a siren. The panel also had to be fully ours to change: the old vendor panel could not be adapted to the client's rules, and its data lived with the vendor.",
+    "built": "A panel board built around an ESP32, with a firmware runtime that decides locally and a separate network worker that reports to the cloud. The firmware went from one 2,158-line sketch to five separate projects, each with its own tests that run on a PC.",
+    "decisions": [
+      "The panel decides, the cloud is informed. No network call sits in the alarm path.",
+      "Two cores with separate jobs. The panel runtime and the network worker run apart, so a stalled link cannot hold up a siren.",
+      "Ethernet first, Wi-Fi as the fallback, so one failed link does not cut reporting.",
+      "A small outbox with a fixed size, so a long outage cannot exhaust memory.",
+      "One sketch became five tested projects, so each hardware generation can change without breaking the others."
+    ],
+    "results": [
+      "850+ panels supplied to the client.",
+      "459 firmware tests on a PC across three hardware generations: 125 on V2, 140 on V3 and 194 on V4.",
+      "Alarm and local outputs keep working with the network down."
+    ],
+    "next": "Detailed engineering follow-ups are not published.",
+    "stack": [
+      "ESP32",
+      "FreeRTOS",
+      "PlatformIO",
+      "Ethernet",
+      "MQTT",
+      "I2C",
+      "KiCad",
+      "Blender"
+    ],
+    "diagram": "intrusion",
+    "repo": null,
+    "imageLabel": "Illustration",
+    "hwStory": {
+      "kpis": [
+        {
+          "n": "850+",
+          "l": "panels supplied to the client"
+        },
+        {
+          "n": "459",
+          "l": "firmware tests that run on a PC, none failing"
+        },
+        {
+          "n": "16",
+          "l": "zone inputs on the current panel generation"
+        },
+        {
+          "n": "2",
+          "l": "network links: Ethernet first, Wi-Fi as fallback"
+        }
+      ],
+      "facts": [
+        {
+          "k": "Controller",
+          "v": "ESP32"
+        },
+        {
+          "k": "Stage",
+          "v": "In service"
+        },
+        {
+          "k": "Generations",
+          "v": "V2, V3, V4"
+        },
+        {
+          "k": "Fabrication",
+          "v": "By others"
+        }
+      ],
+      "shots": [
+        {
+          "src": "/media/intrusion-panel/exploded.webp",
+          "w": 2000,
+          "h": 1046,
+          "alt": "Exploded 3D view of the alarm panel: enclosure with a cut-away, generic transformer, generic power-supply board, main board with ESP32, relays and zone inputs, and a door with a display window",
+          "cap": "Exploded view rendered in Blender. The main board is the real KiCad layout with its parts shown as simple blocks. The enclosure, transformer and power-supply board are generic stand-ins, not the product's own parts."
+        }
+      ],
+      "arch": {
+        "label": "Architecture: branch inputs, the panel, and the cloud",
+        "columns": [
+          {
+            "head": "At the branch",
+            "nodes": [
+              {
+                "b": "Zone inputs",
+                "s": "16 on the current generation, read through two I/O expanders"
+              },
+              {
+                "b": "Keypad",
+                "s": "Wired link to the panel; see the keypad case study"
+              }
+            ]
+          },
+          {
+            "head": "Panel",
+            "nodes": [
+              {
+                "b": "Panel runtime",
+                "s": "Reads inputs, decides, drives the relay, buzzer and hooters",
+                "kind": "core"
+              },
+              {
+                "b": "Network worker",
+                "s": "Runs on the other core and reports events",
+                "kind": "core"
+              },
+              {
+                "b": "Local display and clock",
+                "s": "I2C display and a real-time clock"
+              }
+            ],
+            "note": "The alarm works with the network down."
+          },
+          {
+            "head": "Cloud",
+            "nodes": [
+              {
+                "b": "MQTT",
+                "s": "Heartbeat and each event"
+              },
+              {
+                "b": "Backend and dashboard",
+                "s": "Described in the platform case study",
+                "kind": "out"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Wired inputs",
+            "sub": "Checked locally"
+          },
+          {
+            "label": "Ethernet, or Wi-Fi",
+            "sub": "MQTT"
+          }
+        ],
+        "foot": "The runtime never waits for the worker. The worker never changes an alarm decision."
+      },
+      "blocks": [
+        {
+          "id": "panel-firmware",
+          "toc": "Panel firmware",
+          "h": "How the panel firmware is organised",
+          "steps": [
+            {
+              "h": "Runtime and worker are separate",
+              "t": "The panel runtime and the network worker run on different cores and talk through a small queue. A slow broker or a dropped link only ever delays a report."
+            },
+            {
+              "h": "Outputs are local",
+              "t": "The relay, buzzer and the two hooter outputs are driven by the runtime. They do not depend on the link being up."
+            },
+            {
+              "h": "Events wait in a small outbox",
+              "t": "If the link is down, events are held in a fixed-size outbox and sent when it returns. It lives in memory, so a power loss clears it."
+            },
+            {
+              "h": "Ethernet first",
+              "t": "The wired link carries traffic when it is present. Wi-Fi takes over when it is not."
+            }
+          ],
+          "note": "Zone-by-zone wiring, timings and codes are not published."
+        },
+        {
+          "id": "hardware",
+          "toc": "Hardware",
+          "h": "What is on the board",
+          "steps": [
+            {
+              "h": "ESP32 controller",
+              "t": "One module runs both the panel runtime and the network worker."
+            },
+            {
+              "h": "Ethernet and Wi-Fi",
+              "t": "A wired Ethernet controller for the main link and the ESP32's own Wi-Fi for the fallback."
+            },
+            {
+              "h": "Input expanders",
+              "t": "Two I/O expanders on the I2C bus give the current generation its 16 zone inputs."
+            },
+            {
+              "h": "Display and clock",
+              "t": "A character display for local status and a real-time clock so events carry a time even when offline."
+            }
+          ],
+          "note": "The enclosure, transformer and power-supply board in the render are generic stand-ins."
+        }
+      ],
+      "decisionsTable": [
+        {
+          "h": "Decide on the panel",
+          "why": "A branch must alarm when the internet is down.",
+          "out": "No network call sits in the alarm path. The cloud is told, not asked."
+        },
+        {
+          "h": "Split the two jobs across cores",
+          "why": "A slow link must never hold up a siren.",
+          "out": "The runtime and the worker run apart and share only a small queue."
+        },
+        {
+          "h": "Wired first, Wi-Fi second",
+          "why": "Wi-Fi was unreliable in many branches.",
+          "out": "Reporting survives the loss of either link."
+        },
+        {
+          "h": "A fixed-size outbox",
+          "why": "A long outage should not exhaust memory.",
+          "out": "Memory stays flat. The outbox is volatile, so it does not survive a power cut."
+        },
+        {
+          "h": "Five tested projects, not one sketch",
+          "why": "One 2,158-line sketch was hard to change safely.",
+          "out": "Each generation is its own project with its own tests."
+        }
+      ],
+      "evidence": [
+        {
+          "k": "Firmware tests",
+          "v": "459 checks that run on a PC: 125 for V2, 140 for V3 and 194 for V4. None fail.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Commissioning checklist",
+          "v": "About 25 tests for a new installation, covering inputs, outputs and reporting.",
+          "s": "built",
+          "l": "Written"
+        },
+        {
+          "k": "Local alarm with the network down",
+          "v": "Covered by the runtime design and its tests.",
+          "s": "built",
+          "l": "Designed in"
+        }
+      ],
+      "status": [
+        {
+          "k": "Panel hardware",
+          "v": "In service in 850+ branches. Fabrication was done by others.",
+          "s": "built",
+          "l": "In service"
+        },
+        {
+          "k": "Panel firmware",
+          "v": "Maintained across V2, V3 and V4.",
+          "s": "built",
+          "l": "In service"
+        },
+        {
+          "k": "Cloud and dashboard",
+          "v": "Covered in the platform case study.",
+          "s": "built",
+          "l": "See platform"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "intrusion-keypad",
+    "title": "Branch alarm keypad",
+    "lane": "iot",
+    "eyebrow": "Part of the branch intrusion platform · two hardware generations",
+    "outcome": "The wall keypad for the branch panel. It reads keys, shows status on a two-line display and talks to the panel over a wired serial link.",
+    "role": "Hardware design and keypad firmware across two hardware generations. Fabrication was done by others.",
+    "problem": "Staff arm, disarm and bypass the system from a keypad, so a missed key or a stuck screen is a real problem. The keypad also had to keep working next to older panels while newer ones were rolled out.",
+    "built": "A keypad board around an ESP32 with a two-line display and a key-matrix expander, plus firmware that debounces keys, waits for the panel's acknowledgement and speaks both the older and the extended message formats.",
+    "decisions": [
+      "A wired serial link to the panel, so the keypad does not depend on Wi-Fi.",
+      "Debounce in firmware, with different times for press and release.",
+      "Every command waits for an acknowledgement and times out visibly.",
+      "One firmware understands both message generations, so old and new panels can be mixed in the field.",
+      "Keys keep fixed roles, so staff learn them once."
+    ],
+    "results": [
+      "97 firmware tests on a PC: 46 for V2 and 51 for V3.",
+      "Works with older and newer panels.",
+      "Two hardware generations in service."
+    ],
+    "next": "Detailed engineering follow-ups are not published.",
+    "stack": [
+      "ESP32",
+      "UART",
+      "I2C",
+      "PlatformIO",
+      "KiCad",
+      "Blender"
+    ],
+    "diagram": "intrusion",
+    "repo": null,
+    "imageLabel": "Illustration",
+    "hwStory": {
+      "kpis": [
+        {
+          "n": "97",
+          "l": "firmware tests that run on a PC, none failing"
+        },
+        {
+          "n": "2",
+          "l": "hardware generations in service"
+        },
+        {
+          "n": "6 s",
+          "l": "longest wait for the panel's acknowledgement"
+        },
+        {
+          "n": "4",
+          "l": "function keys with fixed roles"
+        }
+      ],
+      "facts": [
+        {
+          "k": "Controller",
+          "v": "ESP32"
+        },
+        {
+          "k": "Display",
+          "v": "16 × 2 characters"
+        },
+        {
+          "k": "Link to panel",
+          "v": "Serial, 9600 baud"
+        },
+        {
+          "k": "Fabrication",
+          "v": "By others"
+        }
+      ],
+      "shots": [
+        {
+          "src": "/media/intrusion-keypad/exploded.webp",
+          "w": 2000,
+          "h": 1115,
+          "alt": "Exploded 3D view of the keypad: front plate with two windows, display module, membrane keypad with sixteen keys, main board with an ESP32 development board, and the rear housing",
+          "cap": "Exploded view rendered in Blender. The board layout is the real KiCad design, with the ESP32 board and other parts shown as simple blocks. The rear housing is a generic stand-in, not the product's own part."
+        }
+      ],
+      "arch": {
+        "label": "Architecture: keypad, wired link, and panel",
+        "columns": [
+          {
+            "head": "Keypad",
+            "nodes": [
+              {
+                "b": "Key matrix",
+                "s": "Sixteen keys read through an I/O expander"
+              },
+              {
+                "b": "Keypad firmware",
+                "s": "Debounces keys, sends commands, shows status",
+                "kind": "core"
+              },
+              {
+                "b": "Display",
+                "s": "Two lines of sixteen characters"
+              }
+            ]
+          },
+          {
+            "head": "Panel",
+            "nodes": [
+              {
+                "b": "Panel runtime",
+                "s": "Accepts the command, acts, and replies",
+                "kind": "core"
+              },
+              {
+                "b": "Network worker",
+                "s": "Reports to the cloud; see the panel case study",
+                "kind": "out"
+              }
+            ],
+            "note": "Older and newer panels both work with the same keypad."
+          }
+        ],
+        "links": [
+          {
+            "label": "Serial link",
+            "sub": "Command, then acknowledgement"
+          }
+        ],
+        "foot": "The keypad shows what the panel confirmed, not what it hoped for."
+      },
+      "blocks": [
+        {
+          "id": "keypad-firmware",
+          "toc": "Keypad firmware",
+          "h": "How a key press travels",
+          "steps": [
+            {
+              "h": "Read and debounce",
+              "t": "The expander reports the matrix. Firmware requires a 70 ms stable press and a 220 ms release before it accepts a key."
+            },
+            {
+              "h": "Send to the panel",
+              "t": "The command goes over the serial link as a short text frame."
+            },
+            {
+              "h": "Wait for the acknowledgement",
+              "t": "The keypad waits up to 6 seconds for the panel to confirm. If nothing arrives it says so on the display."
+            },
+            {
+              "h": "Show the result",
+              "t": "The display shows the state the panel reported, not the state the keypad expected."
+            }
+          ],
+          "note": "Frame layout, codes and key sequences are not published."
+        },
+        {
+          "id": "generations",
+          "toc": "Two generations",
+          "h": "Working with old and new panels",
+          "steps": [
+            {
+              "h": "Older frames",
+              "t": "The earlier panels use a frame that carries eight zones."
+            },
+            {
+              "h": "Extended frames",
+              "t": "The newer panels carry sixteen zones. The V3 keypad understands both."
+            },
+            {
+              "h": "Mixed sites",
+              "t": "A branch can keep an older panel and fit a newer keypad, or the other way round."
+            }
+          ],
+          "note": "The enclosure in the render is a generic stand-in."
+        }
+      ],
+      "decisionsTable": [
+        {
+          "h": "Wired serial link",
+          "why": "The keypad sits next to the panel and should not depend on radio.",
+          "out": "It works when Wi-Fi and the network are down."
+        },
+        {
+          "h": "Debounce in firmware",
+          "why": "Real switches bounce, and a double key press is worse than a slow one.",
+          "out": "A 70 ms press and a 220 ms release are required."
+        },
+        {
+          "h": "Always wait for an acknowledgement",
+          "why": "A keypad that shows success it has not heard is dangerous.",
+          "out": "A 6 second timeout, then a visible message."
+        },
+        {
+          "h": "One firmware, two message formats",
+          "why": "Sites are upgraded a piece at a time.",
+          "out": "Old and new panels and keypads can be mixed."
+        },
+        {
+          "h": "Fixed key roles",
+          "why": "Staff should learn the keys once.",
+          "out": "Four function keys keep the same job on every generation."
+        }
+      ],
+      "evidence": [
+        {
+          "k": "Firmware tests",
+          "v": "97 checks that run on a PC: 46 for V2 and 51 for V3. None fail.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Mixed generations",
+          "v": "The V3 keypad understands the extended frames and the older eight-zone frame.",
+          "s": "built",
+          "l": "Designed in"
+        },
+        {
+          "k": "Commissioning checklist",
+          "v": "The installation checklist for the platform includes the keypad.",
+          "s": "built",
+          "l": "Written"
+        }
+      ],
+      "status": [
+        {
+          "k": "Keypad hardware",
+          "v": "In service across two hardware generations. Fabrication was done by others.",
+          "s": "built",
+          "l": "In service"
+        },
+        {
+          "k": "Keypad firmware",
+          "v": "Maintained for V2 and V3.",
+          "s": "built",
+          "l": "In service"
+        },
+        {
+          "k": "Panel and cloud",
+          "v": "Covered in the panel and platform case studies.",
+          "s": "built",
+          "l": "See panel"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "building-operations-monitoring",
+    "title": "Building operations monitoring",
+    "lane": "iot",
+    "eyebrow": "Designed and simulated · 2 custom boards",
+    "outcome": "A monitoring system for small buildings that never loses a record: a custom gateway, a room sensor and an operator dashboard, proven end to end in simulation before any board was built.",
+    "role": "Product owner and engineer: I set the scope and made the design decisions. AI coding assistants drafted much of the code and documents, and I directed and reviewed the work.",
+    "problem": "Small buildings run pumps, meters and room sensors with no single view of them. The harder question is trust: when a reading stops, is the sensor dead or is the network down? A dashboard that shows an old value as current is worse than none.",
+    "built": "A custom STM32 room sensor and an ESP32-S3 gateway, each with its own board and enclosure, plus a server and an operator dashboard. A simulated building stands in for the hardware, so the whole chain runs without it.",
+    "decisions": [
+      "Acknowledge after the database commit, not on MQTT delivery. A broker receipt does not mean the data is stored.",
+      "Simulate before building. Behaviour is proven before money is spent on boards.",
+      "Isolate the RS-485 bus. Cabinet cabling can sit at different voltages.",
+      "One custom node type plus one independent device. It keeps scope inside budget and still tests interoperability.",
+      "Four layers for the gateway board, because a two-layer layout could not route."
+    ],
+    "results": [
+      "37,548 records across 5 gateway boots and a simulated 70-second uplink outage: none lost, none duplicated.",
+      "960 of 960 records delivered over TLS, with a 0.047 s acknowledgment time at p95.",
+      "119 automated tests across backend, simulator, gateway and browser.",
+      "Gateway board layout: 0 design-rule violations and 0 unconnected nets. Sensor board layout: 0 errors."
+    ],
+    "next": "Build the two boards, validate them on the bench, then run a pilot in one building.",
+    "stack": [
+      "ESP32-S3",
+      "STM32",
+      "Modbus RS-485",
+      "MQTT",
+      "PostgreSQL",
+      "FastAPI",
+      "Next.js",
+      "KiCad",
+      "FreeCAD"
+    ],
+    "diagram": "building",
+    "repo": null,
+    "imageLabel": "Illustration",
+    "opsStory": {
+      "kpis": [
+        {
+          "n": "37,548",
+          "l": "records across 5 gateway boots and a simulated outage: none lost, none duplicated"
+        },
+        {
+          "n": "0.047 s",
+          "l": "acknowledgment time at p95, for 960 of 960 records over TLS"
+        },
+        {
+          "n": "119",
+          "l": "automated tests across backend, simulator, gateway and browser"
+        },
+        {
+          "n": "2",
+          "l": "custom boards with enclosures designed, with no design-rule errors"
+        }
+      ],
+      "facts": [
+        {
+          "k": "Buildings",
+          "v": "Small, wired"
+        },
+        {
+          "k": "Uplink",
+          "v": "Ethernet"
+        },
+        {
+          "k": "Stage",
+          "v": "Designed and simulated"
+        }
+      ],
+      "shots": [
+        {
+          "src": "/media/building-ops/enclosures.webp",
+          "w": 1400,
+          "h": 751,
+          "alt": "Exploded view of the two enclosures: base, populated board and cover",
+          "cap": "Both units exploded: base, populated board, cover.",
+          "wide": true
+        },
+        {
+          "src": "/media/building-ops/gateway-board.webp",
+          "w": 1200,
+          "h": 667,
+          "alt": "Render of the four-layer gateway board",
+          "cap": "Gateway board, 4 layers. ESP32-S3, Ethernet and an isolated RS-485 port."
+        },
+        {
+          "src": "/media/building-ops/sensor-board.webp",
+          "w": 1200,
+          "h": 890,
+          "alt": "Render of the two-layer room sensor board",
+          "cap": "Room sensor board, 2 layers. STM32 with a separate sensing arm."
+        },
+        {
+          "src": "/media/building-ops/dashboard.webp",
+          "w": 1062,
+          "h": 1060,
+          "alt": "Operator dashboard showing simulated readings with live and stale labels",
+          "cap": "Operator dashboard on the simulated building. Every value is labelled Simulated, and a silent sensor shows Stale instead of its old value.",
+          "wide": true,
+          "narrow": true
+        }
+      ],
+      "delivery": [
+        {
+          "h": "Queued",
+          "t": "Each record is written to the gateway's flash before any send."
+        },
+        {
+          "h": "Sealed",
+          "t": "Records are grouped into a batch with a SHA-256 digest."
+        },
+        {
+          "h": "Committed",
+          "t": "The server stores the batch in PostgreSQL."
+        },
+        {
+          "h": "Acknowledged",
+          "t": "The server replies, naming that digest."
+        },
+        {
+          "h": "Freed",
+          "t": "Only then does the gateway delete the batch."
+        }
+      ],
+      "boots": [
+        {
+          "k": "Boot 1",
+          "v": 18984
+        },
+        {
+          "k": "Boot 2",
+          "v": 462
+        },
+        {
+          "k": "Boot 3",
+          "v": 2520
+        },
+        {
+          "k": "Boot 4",
+          "v": 1078
+        },
+        {
+          "k": "Boot 5",
+          "v": 14504
+        }
+      ],
+      "bootNote": "Every boot arrived complete and in sequence. The gateway-offline alarm was raised during the 70-second outage (35 simulated minutes) and cleared on recovery.",
+      "decisionsTable": [
+        {
+          "h": "Acknowledge after commit",
+          "why": "A broker receipt does not mean the data is stored.",
+          "out": "Data is deleted from the gateway only after the database has it."
+        },
+        {
+          "h": "Simulate first",
+          "why": "Proving behaviour is cheaper than proving boards.",
+          "out": "The full chain runs on a simulated building before any build."
+        },
+        {
+          "h": "Isolated RS-485",
+          "why": "Cabinet cabling can sit at different voltages.",
+          "out": "A larger, costlier board that survives a ground difference."
+        },
+        {
+          "h": "One node, one outside device",
+          "why": "Scope must stay inside the budget.",
+          "out": "Interoperability is still tested against an independent device."
+        },
+        {
+          "h": "Four-layer gateway",
+          "why": "A two-layer layout could not route.",
+          "out": "Higher board cost, and a layout with no rule violations."
+        }
+      ],
+      "evidence": [
+        {
+          "k": "Security",
+          "v": "A wrong certificate authority, a wrong hostname, anonymous login and cross-gateway access are all rejected.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Crash safety",
+          "v": "A failure injected after the insert but before the commit stores nothing and sends no acknowledgment.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Replay",
+          "v": "A loss injected after the commit: the retry returns the stored receipt and adds no records.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Limits",
+          "v": "An export of 250,001 rows is refused.",
+          "s": "built",
+          "l": "Passed"
+        },
+        {
+          "k": "Firmware",
+          "v": "Sensor and gateway firmware, compiled together on a PC, produce 230 exact records in each of 4 runs.",
+          "s": "proto",
+          "l": "On a PC"
+        },
+        {
+          "k": "Boards",
+          "v": "Gateway layout: 0 violations, 0 unconnected. Sensor layout: 0 errors.",
+          "s": "built",
+          "l": "Checked"
+        }
+      ],
+      "tests": [
+        {
+          "k": "Backend",
+          "v": 57
+        },
+        {
+          "k": "Simulator",
+          "v": 39
+        },
+        {
+          "k": "Gateway",
+          "v": 12
+        },
+        {
+          "k": "Browser",
+          "v": 11
+        }
+      ],
+      "testNote": "Run against a simulated building. The firmware checks run on a PC, not on the chips.",
+      "status": [
+        {
+          "k": "Software",
+          "v": "Backend, broker and dashboard, verified against the simulator.",
+          "s": "built",
+          "l": "Verified"
+        },
+        {
+          "k": "Firmware",
+          "v": "Sensor and gateway firmware written and tested on a PC.",
+          "s": "proto",
+          "l": "On a PC"
+        },
+        {
+          "k": "Boards",
+          "v": "Schematics and layouts for both boards.",
+          "s": "built",
+          "l": "Designed"
+        },
+        {
+          "k": "Enclosures",
+          "v": "Printable rev A enclosures for both units.",
+          "s": "built",
+          "l": "Designed"
+        },
+        {
+          "k": "Bench build",
+          "v": "Build the boards and validate them on the bench.",
+          "s": "open",
+          "l": "Next"
+        },
+        {
+          "k": "Pilot",
+          "v": "One building, after bench validation.",
+          "s": "open",
+          "l": "Planned"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ipl-cricket-analyst",
+    "title": "IPL Cricket Analyst",
+    "lane": "ai",
+    "eyebrow": "49 of 50 correct",
+    "outcome": "A natural-language SQL analyst over 278k+ deliveries, with streamed answers and charts.",
+    "role": "Personal project. The public repository documents the implementation.",
+    "problem": "Questions over cricket delivery data needed a path from plain language to checked SQL and useful results.",
+    "built": "The application retrieves examples, generates and validates SQL, then queries PostgreSQL. It streams answers and can create Vega-Lite charts on demand.",
+    "decisions": [
+      "Example retrieval uses ChromaDB. The source materials do not record an alternative considered.",
+      "Generated SQL is validated before execution. The source materials do not record an alternative considered.",
+      "Charts are produced on demand with Vega-Lite. The source materials do not record an alternative considered."
+    ],
+    "results": [
+      "278k+ deliveries",
+      "9 PostgreSQL tables",
+      "49 of 50 correct (98%) on a 50-question evaluation"
+    ],
+    "next": "No further change has been specified in the supplied source material.",
+    "stack": [
+      "FastAPI",
+      "LangChain",
+      "ChromaDB",
+      "PostgreSQL",
+      "Next.js",
+      "Vega-Lite"
+    ],
+    "diagram": "ipl",
+    "repo": "https://github.com/Sandhu93/nl2sql-agent",
+    "imageLabel": "Illustration"
+  },
+  {
+    "slug": "operations-ai-assistants",
+    "title": "Operations AI assistants",
+    "lane": "ai",
+    "eyebrow": "Five regular users",
+    "outcome": "Two assistants answer natural-language questions over operational records in Drive and Sheets.",
+    "role": "I built the assistants and the retrieval and tool-calling workflow.",
+    "problem": "Teams needed answers from device shipment, SIM, repair, stage, invoice and device records without searching spreadsheets by hand.",
+    "built": "The assistants use LangGraph, LangChain, a vector database and tool calling, behind FastAPI with OpenAI and Gemini. One assistant covers device operations; the other covers invoices and device records.",
+    "decisions": [
+      "The assistants retrieve from Google Drive and Sheets. The source materials do not record an alternative considered.",
+      "A vector database and tool calling support retrieval and actions. The source materials do not record an alternative considered.",
+      "FastAPI serves the assistant workflow. The source materials do not record an alternative considered."
+    ],
+    "results": [
+      "Five regular users",
+      "Live device status from MongoDB is in development"
+    ],
+    "next": "Connecting live device status from MongoDB is in development.",
+    "stack": [
+      "LangGraph",
+      "LangChain",
+      "Vector database",
+      "FastAPI",
+      "OpenAI",
+      "Gemini",
+      "Google Drive",
+      "Google Sheets"
+    ],
+    "diagram": "assistants",
+    "repo": null,
+    "imageLabel": "Illustration"
+  }
 ]

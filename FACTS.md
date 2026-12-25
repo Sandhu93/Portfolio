@@ -7,8 +7,8 @@ The portfolio copy is limited to the supplied portfolio prompt and resumes. Clie
 | Name, location, social links, consulting availability | Prompt; Kerala, open to Kochi and Bengaluru |
 | Experience | 8+ years |
 | Current role | Project Engineer (IoT & Embedded Lead), MITS-CIDRIE Foundation, Aug 2023 to present |
-| Intrusion platform | Designed system, panel/keypad ESP32 firmware, hardware design; fabricated by others; 16 sensors; live at 850+ branches of a publicly listed NBFC; 99% uptime (no period supplied); alert latency about 1 s to 0.5 s or less |
-| Intrusion architecture | FreeRTOS; UART keypad; Ethernet with Wi-Fi fallback; MQTT every 3 minutes and each event; Node.js and MongoDB on AWS EC2; React dashboard on Cloudflare; monitored by hubs/security personnel |
+| Intrusion platform | Designed system, panel/keypad ESP32 firmware, hardware design; fabricated by others; 850+ panels supplied to a publicly listed NBFC; 99% uptime (no period supplied); alert latency about 1 s to 0.5 s or less |
+| Intrusion architecture | FreeRTOS; UART keypad; Ethernet with Wi-Fi fallback; MQTT heartbeat and each event; Node.js and MongoDB on AWS; Nuxt (Vue) dashboard on Cloudflare Pages; monitored by hubs/security personnel |
 | Smart lock | Two-person authorization; ESP32-S3, BLE, MQTT, Django, mobile app and web dashboard; in development |
 | Operations assistants | Two assistants over Google Drive and Sheets; shipments/SIMs/repairs/stage and invoices/device records; LangGraph, LangChain, vector database, tool calling, FastAPI, OpenAI, Gemini; five regular users; MongoDB live device status in development |
 | IPL Cricket Analyst | 278k+ deliveries; 9 PostgreSQL tables; 49/50 (98%) evaluation; streamed answers and on-demand Vega-Lite charts; FastAPI, LangChain, ChromaDB, Next.js; public repository `nl2sql-agent` |
